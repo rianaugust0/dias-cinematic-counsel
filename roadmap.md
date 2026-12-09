@@ -9,3 +9,14 @@
 - [x] Áreas de atuação (três cartões) no layout da referência
 - [x] Como funciona (três passos) no layout da referência
 - [x] Documentos, Perguntas frequentes e Contato no layout da referência
+
+## Otimização para tráfego pago (briefing de 09/12)
+- [x] Nova primeira dobra (headline, subheadline, CTAs)
+- [x] Seção "Qual situação você está enfrentando?"
+- [x] Autoridade resumida + página de biografia completa
+- [x] Atendimento em três etapas e formulário curto (WhatsApp)
+- [x] Páginas auxiliares: calendário jurídico, documentos, ficha completa, áreas
+- [x] Páginas de Direito Empresarial, Trabalhista e Criminal
+- [x] Medição centralizada (WhatsApp, formulários, solicitações), sem IDs e sem disparo até a configuração
+- [x] Aviso de cookies para todos os visitantes + página de privacidade
+- [ ] Aguardando do cliente: códigos GTM / GA4 / Google Ads; validação dos textos pelo advogado

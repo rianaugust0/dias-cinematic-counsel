@@ -34,4 +34,8 @@ use the editor.
 - Apply the client's reference layout site-wide through override `<style>` blocks at the end of `<head>` in `public/site.html`, keeping original copy, widgets, script and WhatsApp destinations — restyling by override keeps the original interactions working.
 - Keep the first-fold media controller in `public/hero-video.js`; use uploaded CDN media pointers, original 9:16 proportions, muted playback and explicit reduced-motion opt-in.
 - First fold: horizontal header menu, text column left, unmasked 9:16 film panel right with centre play button and bottom time bar over one library backdrop on `.hph` — the client rejected masks, haze, cards and two-column splits.
-- Section order follows the reference (Sobre, Atuação, Como funciona, Documentos, FAQ, Contato); titled sections use a numbered eyebrow (`.nx` + `data-n`) — the reference numbers each section.
+- One document, many pages: `public/site.html?p=<page>` sets `data-page` on `<html>` and each section lists its pages in `data-on`; every page is a route rendering `SitePage` — one source keeps the original widgets and script working on every page.
+- Cross-page links inside the site document use absolute paths with `target="_top"`; `public/site-pages.js` reroutes hash links whose section is on another page — the document lives in an iframe.
+- All measurement goes through `trackEvent` in `src/lib/tracking.ts`; account IDs live only in `src/lib/tracking-config.ts` and tags load only for valid IDs with visitor consent — the client adds IDs later without touching the site.
+- The site document reports events by `postMessage` to the route; `sanitizeEvent` in `src/lib/tracking-events.ts` whitelists event names and fields — form content must never reach ad platforms.
+- Consent comes from `src/lib/consent.ts` (banner asks every visitor, `consentAskEverywhere = true`); never read consent storage keys directly.

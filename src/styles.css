@@ -161,3 +161,35 @@
     color: var(--color-foreground);
   }
 }
+
+/* Dias Advocacia palette for everything rendered outside the preserved site document. */
+@font-face { font-family: "Urbanist"; font-weight: 400; font-display: swap; src: url("/__l5e/assets-v1/96fd202e-950e-4a36-a422-ff2a0d8792d7/original-urbanist-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Urbanist"; font-weight: 500; font-display: swap; src: url("/__l5e/assets-v1/485a7b13-184b-4ac2-9a5e-6323fb604447/original-urbanist-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 300; font-display: swap; src: url("/__l5e/assets-v1/aff62812-e825-4682-95b8-fafc61d73c62/original-fraunces-latin-300-normal.woff2") format("woff2"); }
+@theme inline {
+  --font-sans: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --color-scrim: var(--scrim);
+}
+:root {
+  --radius: 0rem;
+  --background: oklch(0.959 0.007 39.5);
+  --foreground: oklch(0.18 0.037 356.1);
+  --card: oklch(0.984 0.003 39.5);
+  --card-foreground: oklch(0.18 0.037 356.1);
+  --popover: oklch(0.984 0.003 39.5);
+  --popover-foreground: oklch(0.18 0.037 356.1);
+  --primary: oklch(0.396 0.127 5.2);
+  --primary-foreground: oklch(0.959 0.007 39.5);
+  --secondary: oklch(0.926 0.012 37.4);
+  --secondary-foreground: oklch(0.18 0.037 356.1);
+  --muted: oklch(0.926 0.012 37.4);
+  --muted-foreground: oklch(0.466 0.017 355.6);
+  --accent: oklch(0.926 0.012 37.4);
+  --accent-foreground: oklch(0.18 0.037 356.1);
+  --border: oklch(0.18 0.037 356.1 / 16%);
+  --input: oklch(0.18 0.037 356.1 / 24%);
+  --ring: oklch(0.396 0.127 5.2);
+  --scrim: oklch(0.18 0.037 356.1 / 62%);
+}
+.original-site { height: calc(100svh - var(--consent-h, 0px)); }

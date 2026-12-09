@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtuacaoRouteImport } from './routes/atuacao'
+import { Route as CalendarioJuridicoRouteImport } from './routes/calendario-juridico'
+import { Route as DireitoCriminalRouteImport } from './routes/direito-criminal'
+import { Route as DireitoEmpresarialRouteImport } from './routes/direito-empresarial'
+import { Route as DireitoTrabalhistaRouteImport } from './routes/direito-trabalhista'
+import { Route as DocumentosRouteImport } from './routes/documentos'
+import { Route as FichaDeAtendimentoRouteImport } from './routes/ficha-de-atendimento'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as SobreRouteImport } from './routes/sobre'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtuacaoRoute = AtuacaoRouteImport.update({
+  id: '/atuacao',
+  path: '/atuacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarioJuridicoRoute = CalendarioJuridicoRouteImport.update({
+  id: '/calendario-juridico',
+  path: '/calendario-juridico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DireitoCriminalRoute = DireitoCriminalRouteImport.update({
+  id: '/direito-criminal',
+  path: '/direito-criminal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DireitoEmpresarialRoute = DireitoEmpresarialRouteImport.update({
+  id: '/direito-empresarial',
+  path: '/direito-empresarial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DireitoTrabalhistaRoute = DireitoTrabalhistaRouteImport.update({
+  id: '/direito-trabalhista',
+  path: '/direito-trabalhista',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentosRoute = DocumentosRouteImport.update({
+  id: '/documentos',
+  path: '/documentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FichaDeAtendimentoRoute = FichaDeAtendimentoRouteImport.update({
+  id: '/ficha-de-atendimento',
+  path: '/ficha-de-atendimento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atuacao': typeof AtuacaoRoute
+  '/calendario-juridico': typeof CalendarioJuridicoRoute
+  '/direito-criminal': typeof DireitoCriminalRoute
+  '/direito-empresarial': typeof DireitoEmpresarialRoute
+  '/direito-trabalhista': typeof DireitoTrabalhistaRoute
+  '/documentos': typeof DocumentosRoute
+  '/ficha-de-atendimento': typeof FichaDeAtendimentoRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/sobre': typeof SobreRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atuacao': typeof AtuacaoRoute
+  '/calendario-juridico': typeof CalendarioJuridicoRoute
+  '/direito-criminal': typeof DireitoCriminalRoute
+  '/direito-empresarial': typeof DireitoEmpresarialRoute
+  '/direito-trabalhista': typeof DireitoTrabalhistaRoute
+  '/documentos': typeof DocumentosRoute
+  '/ficha-de-atendimento': typeof FichaDeAtendimentoRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/sobre': typeof SobreRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/atuacao': typeof AtuacaoRoute
+  '/calendario-juridico': typeof CalendarioJuridicoRoute
+  '/direito-criminal': typeof DireitoCriminalRoute
+  '/direito-empresarial': typeof DireitoEmpresarialRoute
+  '/direito-trabalhista': typeof DireitoTrabalhistaRoute
+  '/documentos': typeof DocumentosRoute
+  '/ficha-de-atendimento': typeof FichaDeAtendimentoRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/sobre': typeof SobreRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/atuacao'
+    | '/calendario-juridico'
+    | '/direito-criminal'
+    | '/direito-empresarial'
+    | '/direito-trabalhista'
+    | '/documentos'
+    | '/ficha-de-atendimento'
+    | '/privacidade'
+    | '/sobre'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/atuacao'
+    | '/calendario-juridico'
+    | '/direito-criminal'
+    | '/direito-empresarial'
+    | '/direito-trabalhista'
+    | '/documentos'
+    | '/ficha-de-atendimento'
+    | '/privacidade'
+    | '/sobre'
+  id:
+    | '__root__'
+    | '/'
+    | '/atuacao'
+    | '/calendario-juridico'
+    | '/direito-criminal'
+    | '/direito-empresarial'
+    | '/direito-trabalhista'
+    | '/documentos'
+    | '/ficha-de-atendimento'
+    | '/privacidade'
+    | '/sobre'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtuacaoRoute: typeof AtuacaoRoute
+  CalendarioJuridicoRoute: typeof CalendarioJuridicoRoute
+  DireitoCriminalRoute: typeof DireitoCriminalRoute
+  DireitoEmpresarialRoute: typeof DireitoEmpresarialRoute
+  DireitoTrabalhistaRoute: typeof DireitoTrabalhistaRoute
+  DocumentosRoute: typeof DocumentosRoute
+  FichaDeAtendimentoRoute: typeof FichaDeAtendimentoRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  SobreRoute: typeof SobreRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/atuacao': {
+      id: '/atuacao'
+      path: '/atuacao'
+      fullPath: '/atuacao'
+      preLoaderRoute: typeof AtuacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendario-juridico': {
+      id: '/calendario-juridico'
+      path: '/calendario-juridico'
+      fullPath: '/calendario-juridico'
+      preLoaderRoute: typeof CalendarioJuridicoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/direito-criminal': {
+      id: '/direito-criminal'
+      path: '/direito-criminal'
+      fullPath: '/direito-criminal'
+      preLoaderRoute: typeof DireitoCriminalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/direito-empresarial': {
+      id: '/direito-empresarial'
+      path: '/direito-empresarial'
+      fullPath: '/direito-empresarial'
+      preLoaderRoute: typeof DireitoEmpresarialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/direito-trabalhista': {
+      id: '/direito-trabalhista'
+      path: '/direito-trabalhista'
+      fullPath: '/direito-trabalhista'
+      preLoaderRoute: typeof DireitoTrabalhistaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documentos': {
+      id: '/documentos'
+      path: '/documentos'
+      fullPath: '/documentos'
+      preLoaderRoute: typeof DocumentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ficha-de-atendimento': {
+      id: '/ficha-de-atendimento'
+      path: '/ficha-de-atendimento'
+      fullPath: '/ficha-de-atendimento'
+      preLoaderRoute: typeof FichaDeAtendimentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtuacaoRoute: AtuacaoRoute,
+  CalendarioJuridicoRoute: CalendarioJuridicoRoute,
+  DireitoCriminalRoute: DireitoCriminalRoute,
+  DireitoEmpresarialRoute: DireitoEmpresarialRoute,
+  DireitoTrabalhistaRoute: DireitoTrabalhistaRoute,
+  DocumentosRoute: DocumentosRoute,
+  FichaDeAtendimentoRoute: FichaDeAtendimentoRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  SobreRoute: SobreRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
