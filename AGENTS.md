@@ -33,3 +33,4 @@ use the editor.
 - Serve the captured original static site in `public/site.html` through the home route's full-height iframe to isolate its original stylesheet and interaction script from React.
 - Restrict audiovisual changes to the first fold; retain original copy, navigation, WhatsApp destinations and lower sections.
 - Keep the first-fold media controller in `public/hero-video.js`; use uploaded CDN media pointers, original 9:16 proportions, muted playback and explicit reduced-motion opt-in.
+- Render the first fold as one scene: the library backdrop on `.hph` (wide and tall CDN variants), original slideshow hidden, and the film as an unmasked 9:16 panel with controls inside its bottom edge — the client rejected masks, haze and card layouts.

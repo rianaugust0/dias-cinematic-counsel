@@ -1751,30 +1751,36 @@ details .ans p { margin: 0px 0px 10px; }
 <link href="/__l5e/assets-v1/9d0780c9-adba-4300-ac5f-990a433bacf4/original-apple-touch-icon.png" rel="apple-touch-icon"/>
 <link as="font" crossorigin="" href="/__l5e/assets-v1/aff62812-e825-4682-95b8-fafc61d73c62/original-fraunces-latin-300-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/__l5e/assets-v1/96fd202e-950e-4a36-a422-ff2a0d8792d7/original-urbanist-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link as="image" fetchpriority="high" href="/__l5e/assets-v1/6b5d2836-2639-46d3-b708-07bd86449fbd/original-h1-2400.webp" media="(min-width:981px)" rel="preload"/>
-<link as="image" fetchpriority="high" href="/__l5e/assets-v1/2bd148f2-4d31-4a73-aa2a-91a4718c3255/original-h1-m.webp" media="(max-width:980px)" rel="preload"/>
+<link as="image" fetchpriority="high" href="/__l5e/assets-v1/d5079d3a-9d09-45fb-8c0c-2042d18c16be/biblioteca-bordo-wide.webp" media="(min-width:641px)" rel="preload"/>
+<link as="image" fetchpriority="high" href="/__l5e/assets-v1/49bc9ea2-8c8f-4581-a334-00952ad62540/biblioteca-bordo-tall.webp" media="(max-width:640px)" rel="preload"/>
 <style>
-/* Only the first fold changes: use the original site's palette and typography. */
-.hero { min-height:min(100svh,1000px); padding-top:130px; }
-.hero-grid { align-items:center; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); gap:30px; }
-.hero-film { position:relative; justify-self:end; width:min(100%,410px); padding-top:10px; }
-.hero-film-scene { position:relative; aspect-ratio:9/16; width:100%; isolation:isolate; mask-image:linear-gradient(to right,transparent, var(--ink) 12%,var(--ink) 90%,transparent),linear-gradient(to bottom,transparent,var(--ink) 8%,var(--ink) 84%,transparent); mask-composite:intersect; }
-.hero-film video,.hero-film-poster { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+/* Only the first fold changes: one cinematic scene (library set, typography, film) in the original palette and fonts. */
+.hero { min-height:100svh; padding-top:118px; }
+.hero .hph { background:var(--ink) url("/__l5e/assets-v1/d5079d3a-9d09-45fb-8c0c-2042d18c16be/biblioteca-bordo-wide.webp") right center/cover no-repeat; }
+.hero .hsl, .hero .hcap { display:none; }
+.hero .hph::after { background:linear-gradient(90deg,rgba(30,10,18,.82) 0%,rgba(30,10,18,.5) 34%,rgba(30,10,18,0) 62%),linear-gradient(0deg,var(--ink) 0%,rgba(30,10,18,.78) 14%,rgba(30,10,18,0) 40%),linear-gradient(180deg,rgba(30,10,18,.72) 0%,rgba(30,10,18,0) 22%); }
+.hero-grid { grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); gap:clamp(24px,4vw,64px); align-items:end; }
+.hero-film { position:relative; justify-self:center; height:min(62svh,640px); aspect-ratio:9/16; margin-bottom:6px; }
+.hero-film::before { content:""; position:absolute; left:-18%; right:-18%; bottom:-34px; height:70px; background:radial-gradient(ellipse at center,rgba(0,0,0,.7),rgba(0,0,0,0) 68%); pointer-events:none; }
+.hero-film::after { content:""; position:absolute; inset:-12px; border:1px solid rgba(246,240,238,.16); pointer-events:none; }
+.hero-film-scene { position:relative; width:100%; height:100%; overflow:hidden; background:var(--ink2); box-shadow:0 0 0 1px rgba(246,240,238,.1),0 44px 90px -28px rgba(0,0,0,.85),0 0 140px -40px rgba(122,31,61,.9); }
+.hero-film video,.hero-film-poster { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .hero-film video { opacity:0; transition:opacity .6s ease; }
 .hero-film video.ready { opacity:1; }
-.hero-film-scene::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 28%,transparent),transparent 38%),linear-gradient(0deg,color-mix(in srgb,var(--ink) 55%,transparent),transparent 30%); }
-.hero-film::before { content:""; position:absolute; inset:12% -15%; background:radial-gradient(ellipse,color-mix(in srgb,var(--red) 22%,transparent),transparent 68%); pointer-events:none; }
-.hero-film-controls { position:relative; display:flex; justify-content:center; gap:20px; margin-top:-26px; z-index:4; }
-.hero-film-controls button { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 10px; color:var(--paper); font:400 11px/1.4 var(--mono); letter-spacing:.02em; border-bottom:1px solid var(--line-d); }
-.hero-film-controls button:hover { color:var(--red-hi); border-color:var(--red-hi); }
-.hero-film-controls button:focus-visible { outline:2px solid var(--red-hi); outline-offset:4px; }
-.film-status { min-height:0; margin:0; font:400 11px/1.5 var(--mono); text-align:center; color:var(--mute-d); }
-.hero .hcap { bottom:118px; right:auto; left:var(--pad); opacity:.7; }
-.hero .hero-meta { margin-top:40px; }
-@media(min-width:981px) and (max-height:850px) { .hero-film { width:min(100%,300px); } .hero { padding-top:110px; } .hero .hero-meta { margin-top:30px; } }
-@media(max-width:980px) { .hero { padding-top:130px; min-height:100svh; } .hero-grid { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:10px; } .hero-film { width:min(100%,340px); } .hero .hcap { display:none; } }
-@media(max-width:640px) { .hero { padding-top:112px; } .hero-grid { grid-template-columns:1fr; gap:10px; } .hero-film { justify-self:center; width:min(72vw,300px); margin:0 auto; } .hero-film-controls { margin-top:-22px; } .hero .hero-meta { margin-top:24px; } .hero h1 { font-size:clamp(3rem,10.8vw,4.6rem); } .hero .lead { margin-bottom:26px; } }
-@media(prefers-reduced-motion:reduce) { .hero-film video { transition:none; } .hero .hsl img { animation:none!important; transform:none!important; } .hero .hsl { transition:none; } .hero .hbars button.on i { animation:none; } }
+.hero-film-bar { position:absolute; left:0; right:0; bottom:0; z-index:3; display:flex; align-items:center; gap:2px; padding:26px 8px 8px; background:linear-gradient(0deg,rgba(30,10,18,.78),rgba(30,10,18,0)); }
+.hero-film-bar button { display:grid; place-items:center; width:44px; height:44px; color:var(--paper); opacity:.82; transition:opacity .3s,color .3s; }
+.hero-film-bar button:hover { opacity:1; color:var(--red-hi); }
+.hero-film-bar button:focus-visible { outline:2px solid var(--red-hi); outline-offset:-4px; opacity:1; }
+.hero-film-bar button span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.hero-film-bar #filmSound { margin-left:auto; }
+.film-progress { position:absolute; left:0; right:0; bottom:0; height:2px; background:rgba(246,240,238,.18); }
+.film-progress i { display:block; height:100%; background:var(--red-hi); transform:scaleX(0); transform-origin:left center; }
+.film-status { position:absolute; left:0; right:0; top:calc(100% + 22px); margin:0; font:400 11px/1.5 var(--mono); text-align:center; color:var(--mute-d); }
+.film-status:empty { display:none; }
+.hero .hero-meta { margin-top:clamp(30px,5vh,64px); }
+@media(max-width:980px) { .hero { padding-top:120px; } .hero-grid { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:28px; align-items:center; } .hero-film { height:auto; width:min(100%,270px); justify-self:end; margin-right:12px; } .hero .eyebrow { max-width:100%; } .hero .hph::after { background:linear-gradient(90deg,rgba(30,10,18,.86) 0%,rgba(30,10,18,.55) 48%,rgba(30,10,18,.1) 80%),linear-gradient(0deg,var(--ink) 0%,rgba(30,10,18,.8) 16%,rgba(30,10,18,0) 44%),linear-gradient(180deg,rgba(30,10,18,.72) 0%,rgba(30,10,18,0) 22%); } }
+@media(max-width:640px) { .hero { padding-top:104px; } .hero .hph { background-image:url("/__l5e/assets-v1/49bc9ea2-8c8f-4581-a334-00952ad62540/biblioteca-bordo-tall.webp"); background-position:center bottom; } .hero .hph::after { background:linear-gradient(180deg,rgba(30,10,18,.9) 0%,rgba(30,10,18,.62) 46%,rgba(30,10,18,.12) 74%,var(--ink) 100%); } .hero-grid { grid-template-columns:1fr; gap:54px; } .hero-film { justify-self:center; width:min(70vw,300px); margin:0 0 18px; } .hero .hero-meta { margin-top:34px; } }
+@media(prefers-reduced-motion:reduce) { .hero-film video { transition:none; } }
 </style></head>
 <body class="is-loaded">
 <svg aria-hidden="true" height="0" style="position:absolute" width="0">
@@ -1818,9 +1824,9 @@ details .ans p { margin: 0px 0px 10px; }
 <main>
 <section class="hero dark" data-dark="" id="inicio">
 <div class="hph" id="hph">
-<div class="hsl on" data-cap="O fórum"><picture><source media="(max-width:980px)" srcset="/__l5e/assets-v1/2bd148f2-4d31-4a73-aa2a-91a4718c3255/original-h1-m.webp"/><img alt="" fetchpriority="high" height="1500" src="/__l5e/assets-v1/6b5d2836-2639-46d3-b708-07bd86449fbd/original-h1-2400.webp" width="2400"/></picture></div>
-<div class="hsl" data-cap="Justiça" data-n="2"><picture><source media="(max-width:980px)" srcset="/__l5e/assets-v1/2526021c-926d-4a67-be38-69b2cbb8c0c9/original-h2-m.webp"/><img alt="" decoding="async" height="1500" src="/__l5e/assets-v1/474bbedc-b537-4a60-9437-f73559caffa0/original-h2-2400.webp" width="2400"/></picture></div>
-<div class="hsl" data-cap="Cada assinatura importa" data-n="3"><picture><source media="(max-width:980px)" srcset="/__l5e/assets-v1/228d75d9-6008-476c-9d10-de4709f55d9e/original-h3-m.webp"/><img alt="" decoding="async" height="1500" src="/__l5e/assets-v1/22eec4d3-13fe-44cf-89e9-aa21ecef831a/original-h3-2400.webp" width="2400"/></picture></div>
+<div class="hsl on" data-cap="O fórum"><picture><source media="(max-width:980px)" srcset="/__l5e/assets-v1/2bd148f2-4d31-4a73-aa2a-91a4718c3255/original-h1-m.webp"/><img alt="" loading="lazy" height="1500" src="/__l5e/assets-v1/6b5d2836-2639-46d3-b708-07bd86449fbd/original-h1-2400.webp" width="2400"/></picture></div>
+<div class="hsl" data-cap="Justiça" data-n="2"><picture><source media="(max-width:980px)" srcset="/__l5e/assets-v1/2526021c-926d-4a67-be38-69b2cbb8c0c9/original-h2-m.webp"/><img alt="" decoding="async" loading="lazy" height="1500" src="/__l5e/assets-v1/474bbedc-b537-4a60-9437-f73559caffa0/original-h2-2400.webp" width="2400"/></picture></div>
+<div class="hsl" data-cap="Cada assinatura importa" data-n="3"><picture><source media="(max-width:980px)" srcset="/__l5e/assets-v1/228d75d9-6008-476c-9d10-de4709f55d9e/original-h3-m.webp"/><img alt="" decoding="async" loading="lazy" height="1500" src="/__l5e/assets-v1/22eec4d3-13fe-44cf-89e9-aa21ecef831a/original-h3-2400.webp" width="2400"/></picture></div>
 </div>
 <div class="hcap"><span id="hCap">O fórum</span><div class="hbars" id="hBars"><button aria-label="Foto 1" class="on" type="button"><i></i></button><button aria-label="Foto 2" type="button"><i></i></button><button aria-label="Foto 3" type="button"><i></i></button></div></div>
 <div class="wrap">
@@ -1837,7 +1843,7 @@ details .ans p { margin: 0px 0px 10px; }
 <p class="hid fade-up d3">Vinícius dos Santos Dias <i>|</i> OAB/GO 39.873</p>
 </div>
 
-<div class="hero-film"><div class="hero-film-scene"><img alt="" class="hero-film-poster" fetchpriority="high" height="1280" src="/__l5e/assets-v1/371ea3c4-3faf-40c8-ac9f-cfdedff021b6/vinicius-retrato.webp" width="720"/><video aria-label="Vídeo de Vinícius Dias em atuação profissional" data-src="/__l5e/assets-v1/4bdbf7d4-d398-47af-b9cc-15b36c1cd4a4/vinicius-presenca.mp4" height="1280" id="heroVideo" loop="" muted="" playsinline="" poster="/__l5e/assets-v1/371ea3c4-3faf-40c8-ac9f-cfdedff021b6/vinicius-retrato.webp" preload="none" width="720"></video></div><div class="hero-film-controls"><button aria-label="Reproduzir vídeo" aria-pressed="false" id="filmPlay" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M8 5l11 7-11 7z" id="filmPlayIcon"></path></svg><span>Reproduzir</span></button><button aria-label="Ativar som" aria-pressed="false" id="filmSound" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="m16 9 6 6m0-6-6 6" id="filmSoundIcon"></path></svg><span>Ativar som</span></button></div><p class="film-status" id="filmStatus" role="status"></p></div></div>
+<div class="hero-film"><div class="hero-film-scene"><img alt="" class="hero-film-poster" fetchpriority="high" height="1280" src="/__l5e/assets-v1/e88672d5-1f02-4592-8cc7-da2f0c672ce0/vinicius-quadro.webp" width="720"/><video aria-label="Vídeo de Vinícius Dias em atuação profissional" data-src="/__l5e/assets-v1/4bdbf7d4-d398-47af-b9cc-15b36c1cd4a4/vinicius-presenca.mp4" height="1280" id="heroVideo" loop="" muted="" playsinline="" poster="/__l5e/assets-v1/e88672d5-1f02-4592-8cc7-da2f0c672ce0/vinicius-quadro.webp" preload="none" width="720"></video><div class="hero-film-bar"><button aria-label="Reproduzir vídeo" aria-pressed="false" id="filmPlay" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M8 5l11 7-11 7z" id="filmPlayIcon"></path></svg><span>Reproduzir</span></button><button aria-label="Ativar som" aria-pressed="false" id="filmSound" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="m16 9 6 6m0-6-6 6" id="filmSoundIcon"></path></svg><span>Ativar som</span></button><div aria-hidden="true" class="film-progress"><i id="filmProgress"></i></div></div></div><p class="film-status" id="filmStatus" role="status"></p></div></div>
 <div class="hero-meta fade-up d3">
 <div>Atendimento<b>Presencial e online</b></div>
 <div>Áreas<b>Três frentes do Direito</b></div>

@@ -25,6 +25,8 @@
   video.muted = true;
   video.addEventListener('playing', () => { video.classList.add('ready'); sync(); });
   video.addEventListener('pause', sync);
+  const bar = document.getElementById('filmProgress');
+  video.addEventListener('timeupdate', () => { if (bar && video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`; });
   video.addEventListener('volumechange', sync);
   video.addEventListener('error', () => { status.textContent = 'Vídeo indisponível. A imagem de capa foi mantida.'; sync(); });
   play.addEventListener('click', () => { userPaused = !video.paused; if (video.paused) start(); else video.pause(); });
