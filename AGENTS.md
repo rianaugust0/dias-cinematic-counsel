@@ -30,12 +30,13 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Preserved site
-- Serve the captured original static site in `public/site.html` through the home route's full-height iframe to isolate its original stylesheet and interaction script from React.
-- Apply the client's reference layout site-wide through override `<style>` blocks at the end of `<head>` in `public/site.html`, keeping original copy, widgets, script and WhatsApp destinations — restyling by override keeps the original interactions working.
-- Keep the first-fold media controller in `public/hero-video.js`; use uploaded CDN media pointers, original 9:16 proportions, muted playback and explicit reduced-motion opt-in.
-- First fold: horizontal header menu, text column left, unmasked 9:16 film panel right with centre play button and bottom time bar over one library backdrop on `.hph` — the client rejected masks, haze, cards and two-column splits.
-- One document, many pages: `public/site.html?p=<page>` sets `data-page` on `<html>` and each section lists its pages in `data-on`; every page is a route rendering `SitePage` — one source keeps the original widgets and script working on every page.
-- Cross-page links inside the site document use absolute paths with `target="_top"`; `public/site-pages.js` reroutes hash links whose section is on another page — the document lives in an iframe.
+- Every page is real server-rendered markup: `src/site/parts/*.html` (one file per section) composed per page in `src/site/pages.ts` and rendered by `SitePage` — search engines and ad landing-page checks must read the content; never go back to an iframe.
+- Site styles live in `src/site/site.css` inside `@layer site`; Tailwind is for React UI only, wrapped in `.ui` (cookie bar, panel, error pages) — the two style systems must not leak into each other.
+- Original widgets run from `public/site.js` (each block guarded by the presence of its root element); page links, the short form, reveals and events run from `public/site-pages.js`; the first-fold film from `public/hero-video.js`.
+- The site scripts talk to React only through window events: `dias-site` (measurement, cookie settings), `dias-lead` / `dias-lead-result` (contact request) — the static markup stays independent of React.
+- First fold: text left, 9:16 film inside an arched doorway (`.portal`) right, unmasked, over one illustrative library backdrop labelled as illustrative; phones get the lighter video file, and reduced motion or data saver never autoplay.
+- Contact requests are stored only through `registrarSolicitacao` (validated by `solicitacaoSchema`, inserted server-side); visitors have no table access and only `admin` in `user_roles` reads them at `/painel`.
 - All measurement goes through `trackEvent` in `src/lib/tracking.ts`; account IDs live only in `src/lib/tracking-config.ts` and tags load only for valid IDs with visitor consent — the client adds IDs later without touching the site.
-- The site document reports events by `postMessage` to the route; `sanitizeEvent` in `src/lib/tracking-events.ts` whitelists event names and fields — form content must never reach ad platforms.
-- Consent comes from `src/lib/consent.ts` (banner asks every visitor, `consentAskEverywhere = true`); never read consent storage keys directly.
+- `sanitizeEvent` in `src/lib/tracking-events.ts` whitelists event names and fields — form content must never reach ad platforms.
+- Consent comes from `src/lib/consent.ts` (non-blocking bottom bar asks every visitor, `consentAskEverywhere = true`); never read consent storage keys directly.
+- Site copy follows OAB Provimento 205/2021: informative and sober, no fees, urgency, promises or self-praise — check new copy against `mem://marketing/trafego-pago.md`.

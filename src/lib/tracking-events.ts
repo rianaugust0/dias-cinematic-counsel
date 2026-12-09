@@ -1,5 +1,5 @@
 /** Events the site may report, and the only fields each one may carry. */
-export const EVENT_NAMES = ["whatsapp_click", "generate_lead", "atendimento_click", "area_click"] as const;
+export const EVENT_NAMES = ["whatsapp_click", "generate_lead", "atendimento_click", "area_click", "phone_click"] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
 
 export const SITE_PAGES = [

@@ -20,3 +20,15 @@
 - [x] Medição centralizada (WhatsApp, formulários, solicitações), sem IDs e sem disparo até a configuração
 - [x] Aviso de cookies para todos os visitantes + página de privacidade
 - [ ] Aguardando do cliente: códigos GTM / GA4 / Google Ads; validação dos textos pelo advogado
+
+## Melhorias aprovadas da auditoria + conformidade OAB (09/12)
+- [x] Páginas reais (sem janela embutida), SEO, mapa do site, dados do escritório
+- [x] Revisão de todos os textos pelo Provimento 205/2021 (inclui calendário, documentos e FAQ)
+- [x] Vídeo no portal arquitetônico, versão leve, celular (o vídeo não tem falas: descrição em texto no lugar de legendas)
+- [x] Animações discretas e transições entre páginas
+- [x] Página inicial menos densa; fotos reais nas áreas
+- [x] Registro dos pedidos + painel protegido em /painel
+- [x] Aviso de cookies discreto
+- [x] Nova auditoria e relatório final
+- [ ] Aguardando do cliente: e-mail que terá acesso ao painel; aprovação jurídica do Dr. Vinícius; códigos Google
+- [ ] Aviso por e-mail a cada pedido: depende de um domínio próprio de e-mail verificado

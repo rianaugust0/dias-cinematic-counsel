@@ -8,9 +8,12 @@ const PURPOSES: Purpose[] = ["analytics", "advertising"];
 const POLICY_PATH = "/privacidade";
 
 const button =
-  "min-h-11 border border-foreground px-5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "min-h-11 border border-foreground px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-/** Asks every visitor before any measurement tag runs; `children` is the page behind it. */
+/**
+ * Asks every visitor before any measurement tag runs, in a bar at the bottom that leaves
+ * the page readable and usable; only the settings open as a dialog. `children` is the page.
+ */
 export function CookieConsent({ children }: { children: ReactNode }) {
   const onPolicy = useLocation({ select: (l) => l.pathname === POLICY_PATH });
   const [open, setOpen] = useState(false);
@@ -18,7 +21,7 @@ export function CookieConsent({ children }: { children: ReactNode }) {
   const [gpc, setGpc] = useState(false);
   const [switches, setSwitches] = useState({ analytics: false, advertising: false });
   const panel = useRef<HTMLDivElement>(null);
-  const modal = open && !onPolicy;
+  const modal = open && settings && !onPolicy;
 
   useEffect(() => {
     let live = true;
@@ -54,7 +57,7 @@ export function CookieConsent({ children }: { children: ReactNode }) {
         document.body.style.overflow = previous;
       };
     }
-    // On the policy page the panel must not cover the end of the policy.
+    // The bar must not cover the end of the page or the phone contact bar.
     const height = panel.current?.offsetHeight ?? 0;
     root.style.setProperty("--consent-h", `${height}px`);
     return () => root.style.removeProperty("--consent-h");
@@ -100,11 +103,15 @@ export function CookieConsent({ children }: { children: ReactNode }) {
             tabIndex={-1}
             onKeyDown={trapFocus}
             className={
-              "bg-card font-sans text-card-foreground outline-hidden " +
-              (modal ? "w-full max-w-xl border border-border p-6 sm:p-8" : "border-t border-border p-5 sm:px-8")
+              "ui bg-card font-sans text-card-foreground outline-hidden " +
+              (modal
+                ? "w-full max-w-xl border border-border p-6 sm:p-8"
+                : settings
+                  ? "border-t border-border p-5 sm:px-8"
+                  : "border-t border-border px-4 py-3 sm:px-8 lg:flex lg:items-center lg:gap-8")
             }
           >
-            <h2 id="consent-title" className="font-serif text-2xl font-light">
+            <h2 id="consent-title" className={settings ? "font-serif text-2xl font-light" : "sr-only"}>
               {settings ? "Preferências de cookies" : "Sua privacidade"}
             </h2>
             {settings ? (
@@ -147,14 +154,18 @@ export function CookieConsent({ children }: { children: ReactNode }) {
               </div>
             ) : (
               <>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Contamos as visitas sem identificar você. Se aceitar, também medimos cliques e outras ações e usamos cookies
-                  para avaliar nossos anúncios. Isso nos ajuda a melhorar o site e a medir nossa publicidade.{" "}
+                <p className="min-w-0 text-xs leading-snug text-muted-foreground sm:text-[13px] lg:flex-1">
+                  Contamos as visitas sem identificar você. Se aceitar, também medimos cliques e usamos cookies para avaliar
+                  nossos anúncios.{" "}
                   <a href={POLICY_PATH} className="text-primary underline underline-offset-4">
                     Política de privacidade
                   </a>
+                  {" · "}
+                  <button type="button" className="inline underline underline-offset-4" onClick={() => setSettings(true)}>
+                    Preferências de cookies
+                  </button>
                 </p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="mt-2.5 grid grid-cols-2 gap-2 lg:mt-0 lg:flex lg:shrink-0">
                   <button type="button" className={button} onClick={() => finish(false, false)}>
                     Recusar tudo
                   </button>
@@ -162,13 +173,6 @@ export function CookieConsent({ children }: { children: ReactNode }) {
                     Aceitar tudo
                   </button>
                 </div>
-                <button
-                  type="button"
-                  className="mt-4 min-h-11 text-sm text-muted-foreground underline underline-offset-4"
-                  onClick={() => setSettings(true)}
-                >
-                  Preferências de cookies
-                </button>
               </>
             )}
           </div>

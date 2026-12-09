@@ -1,0 +1,65 @@
+<section class="form-sec dark" data-dark="" id="formulario">
+<div class="wrap">
+<div class="head2">
+<div><p class="eyebrow rv nx" data-n="06">Solicitar atendimento</p><h1 class="h2 rv">Conte o que aconteceu <em>em cinco passos.</em></h1></div>
+<p class="lead rv">As respostas montam a sua ficha de atendimento, que segue pronta para o WhatsApp do escritório. O preenchimento é voluntário e não exige conhecimento de termos jurídicos. A ficha não fica guardada no site.</p>
+</div>
+<div class="f-grid">
+<form class="fbox rv" id="fbox" novalidate="">
+<div class="fprog"><span id="fLbl">PASSO 1 DE 5</span><span class="bar"><i id="fBar" style="--p: 0.2;"></i></span></div>
+<div class="fstep on" data-step="1">
+<h3>Qual é o assunto?</h3><p class="q">Escolha o mais próximo. Se não souber, tudo bem.</p>
+<div class="opts c2" id="optArea"><button aria-pressed="false" class="opt" data-i="0" type="button"><i></i>Empresarial</button><button aria-pressed="false" class="opt" data-i="1" type="button"><i></i>Trabalhista</button><button aria-pressed="false" class="opt" data-i="2" type="button"><i></i>Criminal</button><button aria-pressed="false" class="opt" data-i="3" type="button"><i></i>Outro assunto</button></div>
+</div>
+<div class="fstep" data-step="2">
+<h3>O que melhor descreve a situação?</h3><p class="q" id="q2">Escolha uma opção.</p>
+<div class="opts" id="optAss"></div>
+</div>
+<div class="fstep" data-step="3">
+<h3>Como está hoje?</h3><p class="q">Isso ajuda a compreender o momento da situação.</p>
+<div class="opts" id="optSt"><button aria-pressed="false" class="opt" data-i="0" type="button"><i></i>Ainda não existe processo</button><button aria-pressed="false" class="opt" data-i="1" type="button"><i></i>Já existe processo em andamento</button><button aria-pressed="false" class="opt" data-i="2" type="button"><i></i>Recebi notificação, citação ou intimação</button><button aria-pressed="false" class="opt" data-i="3" type="button"><i></i>Tenho prazo ou audiência marcada</button><button aria-pressed="false" class="opt" data-i="4" type="button"><i></i>Não sei dizer</button></div>
+</div>
+<div class="fstep" data-step="4">
+<h3>Conte em poucas palavras</h3><p class="q">O que aconteceu e o que você gostaria de resolver. Opcional.</p>
+<label class="field"><span>Relato</span><textarea id="relato" maxlength="600" placeholder="Ex.: minha empresa precisa de contratos para os colaboradores e de acompanhamento jurídico todo mês…"></textarea></label>
+</div>
+<div class="fstep" data-step="5">
+<h3>Como falamos com você?</h3><p class="q">Seus dados vão só para o escritório.</p>
+<label class="field"><span>Nome</span><input autocomplete="name" id="nome" placeholder="Nome e sobrenome"/></label>
+<div class="row2">
+<label class="field"><span>Telefone / WhatsApp</span><input autocomplete="tel" id="tel" inputmode="tel" placeholder="(62) 9 0000-0000" type="tel"/></label>
+<label class="field"><span>Cidade</span><input autocomplete="address-level2" id="cid" placeholder="Sua cidade"/></label>
+</div>
+<div class="opts c2" id="optMod"><button aria-pressed="false" class="opt" data-i="0" type="button"><i></i>Presencial, com hora marcada</button><button aria-pressed="false" class="opt" data-i="1" type="button"><i></i>Online (WhatsApp / vídeo)</button></div>
+<label class="lgpd"><input id="lgpd" type="checkbox"/> Autorizo o uso destes dados apenas para o contato sobre o meu caso (LGPD).</label>
+</div>
+<div class="done-msg" id="doneMsg">
+<div class="ok"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<h3>Ficha pronta.</h3>
+<p>Abrimos o WhatsApp com a sua ficha. Se ele não abriu, use o botão abaixo e toque em enviar.</p>
+<div class="bts">
+<a class="btn btn-dark" href="#" id="waAgain" rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>Abrir no WhatsApp</a>
+<button class="btn btn-line" id="copyBtn" type="button">Copiar ficha</button>
+</div>
+<button id="restart" style="margin-top:22px;font:500 13px var(--mono);letter-spacing:.08em;color:var(--mute)" type="button">↺ Preencher outra</button>
+</div>
+<div class="fnav" id="fnav">
+<button class="back" id="fBack" type="button">← Voltar</button>
+<button class="btn btn-dark" disabled="" id="fNext" type="button">Continuar <span class="ar">→</span></button>
+</div>
+</form>
+<aside aria-live="polite" class="ficha rv" id="ficha">
+<div class="fh"><div><b>FICHA DE ATENDIMENTO</b><small>DIAS ADVOCACIA E CONSULTORIA JURÍDICA</small></div><i aria-hidden="true" class="fsig"></i></div>
+<div class="fr"><small>Assunto</small><span class="empty" id="fA">—</span></div>
+<div class="fr"><small>Situação</small><span class="empty" id="fS">—</span></div>
+<div class="fr"><small>Hoje</small><span class="empty" id="fT">—</span></div>
+<div class="fr"><small>Relato</small><span class="empty" id="fR">—</span></div>
+<div class="fr"><small>Nome</small><span class="empty" id="fN">—</span></div>
+<div class="fr"><small>Contato</small><span class="empty" id="fC">—</span></div>
+<div class="fr"><small>Prefere</small><span class="empty" id="fM">—</span></div>
+<div class="sg"><div>DIAS ADVOCACIA · GOIÁS</div><span id="fDate">08/12/2026</span></div>
+<div class="stamp">Recebida<small>ESCRITÓRIO</small></div>
+</aside>
+</div>
+</div>
+</section>

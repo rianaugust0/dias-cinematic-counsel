@@ -4,9 +4,11 @@ import { SitePage, siteHead } from "@/components/SitePage";
 
 export const Route = createFileRoute("/atuacao")({
   head: () =>
-    siteHead(
-      "Áreas de atuação | Dias Advocacia",
-      "Conheça a atuação do escritório em Direito Empresarial, Trabalhista e Criminal.",
-    ),
-  component: () => <SitePage page="atuacao" title="Áreas de atuação | Dias Advocacia" />,
+    siteHead({
+      title: "Áreas de atuação | Dias Advocacia",
+      description:
+        "Conheça a atuação do escritório em Direito Empresarial, Trabalhista e Criminal.",
+      path: "/atuacao",
+    }),
+  component: () => <SitePage page="atuacao" />,
 });

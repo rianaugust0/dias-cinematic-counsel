@@ -5,18 +5,15 @@
  *   build resolves @import from the filesystem. Load those with a <link> in the head() of
  *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
  */
-@import "tailwindcss" source(none);
+@layer theme, base, site, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "../src";
+@source not "../src/site";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
-.original-site {
-  display: block;
-  width: 100%;
-  height: 100svh;
-  border: 0;
-}
+/* The site document styles its dark sections with `.dark`, so Tailwind's dark variant uses another class. */
+@custom-variant dark (&:is(.ui-dark *));
 
 /*
  * Design system definition.
@@ -115,50 +112,58 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-}
-
+/*
+ * No global Tailwind reset: the site document relies on browser defaults. Everything React renders
+ * (cookie notice, sign-in, panel, error pages) sits inside `.ui`, which carries the reset.
+ */
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
   body {
+    margin: 0;
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+  .ui,
+  .ui *,
+  .ui ::before,
+  .ui ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--color-border);
+  }
+  .ui {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  .ui :is(h1, h2, h3, h4) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .ui a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  .ui :is(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+  }
+  .ui button {
+    cursor: pointer;
+  }
+  .ui :is(ul, ol) {
+    list-style: none;
+  }
+  .ui :is(img, svg) {
+    display: block;
+    max-width: 100%;
+  }
+  .ui table {
+    border-collapse: collapse;
   }
 }
 
@@ -192,4 +197,6 @@
   --ring: oklch(0.396 0.127 5.2);
   --scrim: oklch(0.18 0.037 356.1 / 62%);
 }
-.original-site { height: calc(100svh - var(--consent-h, 0px)); }
+/* The cookie bar never covers the end of a page or the phone contact bar. */
+.site { padding-bottom: var(--consent-h, 0px); }
+.site .mbar, .site .waF { translate: 0 calc(var(--consent-h, 0px) * -1); }
