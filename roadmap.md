@@ -4,8 +4,8 @@
 - [x] Verificar apresentação e controles em computador e celular.
 
 ## Layout da referência (bordô) — pedido em 09/12
-- [ ] Primeira dobra: menu horizontal, vídeo alto com play central e barra de tempo, destaques com ícones, "Role para conhecer"
-- [ ] Sobre o advogado no layout da referência
-- [ ] Áreas de atuação (três cartões) no layout da referência
-- [ ] Como funciona (três passos) no layout da referência
-- [ ] Documentos, Perguntas frequentes e Contato no layout da referência
+- [x] Primeira dobra: menu horizontal, vídeo alto com play central e barra de tempo, destaques com ícones, "Role para conhecer"
+- [x] Sobre o advogado no layout da referência
+- [x] Áreas de atuação (três cartões) no layout da referência
+- [x] Como funciona (três passos) no layout da referência
+- [x] Documentos, Perguntas frequentes e Contato no layout da referência

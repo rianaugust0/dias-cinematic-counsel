@@ -31,6 +31,7 @@ use the editor.
 
 ## Preserved site
 - Serve the captured original static site in `public/site.html` through the home route's full-height iframe to isolate its original stylesheet and interaction script from React.
-- Restrict audiovisual changes to the first fold; retain original copy, navigation, WhatsApp destinations and lower sections.
+- Apply the client's reference layout site-wide through override `<style>` blocks at the end of `<head>` in `public/site.html`, keeping original copy, widgets, script and WhatsApp destinations — restyling by override keeps the original interactions working.
 - Keep the first-fold media controller in `public/hero-video.js`; use uploaded CDN media pointers, original 9:16 proportions, muted playback and explicit reduced-motion opt-in.
-- Render the first fold as one scene: the library backdrop on `.hph` (wide and tall CDN variants), original slideshow hidden, and the film as an unmasked 9:16 panel with controls inside its bottom edge — the client rejected masks, haze and card layouts.
+- First fold: horizontal header menu, text column left, unmasked 9:16 film panel right with centre play button and bottom time bar over one library backdrop on `.hph` — the client rejected masks, haze, cards and two-column splits.
+- Section order follows the reference (Sobre, Atuação, Como funciona, Documentos, FAQ, Contato); titled sections use a numbered eyebrow (`.nx` + `data-n`) — the reference numbers each section.
