@@ -1,0 +1,30 @@
+[
+  {
+    "capability": "Página publicada, estilos, menus e interações",
+    "source": "https://drviniciusdias.netlify.app/",
+    "outcome": "Preservar HTML, CSS e script originais em documento isolado",
+    "status": "verified",
+    "next_action": "Reprodução, pausa, som, movimento reduzido, menu e primeiro passo do formulário verificados em navegador; demais fluxos do script original preservados sem verificação integral."
+  },
+  {
+    "capability": "Dados, contas e serviços privados",
+    "source": "Página pública",
+    "outcome": "Nenhum serviço privado identificado; formulário encaminha ficha ao WhatsApp",
+    "status": "not_applicable",
+    "next_action": "Não adicionar armazenamento nem substituir contatos"
+  },
+  {
+    "capability": "Publicação Netlify",
+    "source": "Site original",
+    "outcome": "Criar versão no projeto atual sem alterar hospedagem original",
+    "status": "pending",
+    "next_action": "Publicar versão quando aprovada pelo usuário"
+  },
+  {
+    "capability": "Vídeo original e composição adaptável",
+    "source": "Arquivo MP4 enviado pelo usuário",
+    "outcome": "Vídeo 720x1280 preservado, capa do segundo 2,5, controles e preferência de movimento reduzido",
+    "status": "verified",
+    "next_action": "Nenhuma"
+  }
+]

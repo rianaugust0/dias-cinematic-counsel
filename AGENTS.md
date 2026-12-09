@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Preserved site
+- Serve the captured original static site in `public/site.html` through the home route's full-height iframe to isolate its original stylesheet and interaction script from React.
+- Restrict audiovisual changes to the first fold; retain original copy, navigation, WhatsApp destinations and lower sections.
+- Keep the first-fold media controller in `public/hero-video.js`; use uploaded CDN media pointers, original 9:16 proportions, muted playback and explicit reduced-motion opt-in.
