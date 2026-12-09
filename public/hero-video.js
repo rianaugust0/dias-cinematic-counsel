@@ -15,6 +15,7 @@
     const playing = !video.paused;
     play.setAttribute('aria-label', playing ? 'Pausar vídeo' : 'Reproduzir vídeo');
     play.setAttribute('aria-pressed', String(playing));
+    if (video.parentElement.parentElement) video.parentElement.parentElement.classList.toggle('is-playing', playing);
     play.querySelector('span').textContent = playing ? 'Pausar' : 'Reproduzir';
     document.getElementById('filmPlayIcon').setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7z');
     sound.setAttribute('aria-label', video.muted ? 'Ativar som' : 'Desativar som');
@@ -26,7 +27,17 @@
   video.addEventListener('playing', () => { video.classList.add('ready'); sync(); });
   video.addEventListener('pause', sync);
   const bar = document.getElementById('filmProgress');
-  video.addEventListener('timeupdate', () => { if (bar && video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`; });
+  const time = document.getElementById('filmTime');
+  const big = document.getElementById('filmBig');
+  const full = document.getElementById('filmFull');
+  const clock = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  video.addEventListener('timeupdate', () => {
+    if (!video.duration) return;
+    if (bar) bar.style.transform = `scaleX(${video.currentTime / video.duration})`;
+    if (time) time.textContent = `${clock(video.currentTime)} / ${clock(video.duration)}`;
+  });
+  if (big) big.addEventListener('click', () => play.click());
+  if (full) full.addEventListener('click', () => { const go = video.requestFullscreen || video.webkitEnterFullscreen; if (go) go.call(video); });
   video.addEventListener('volumechange', sync);
   video.addEventListener('error', () => { status.textContent = 'Vídeo indisponível. A imagem de capa foi mantida.'; sync(); });
   play.addEventListener('click', () => { userPaused = !video.paused; if (video.paused) start(); else video.pause(); });

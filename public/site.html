@@ -1751,36 +1751,119 @@ details .ans p { margin: 0px 0px 10px; }
 <link href="/__l5e/assets-v1/9d0780c9-adba-4300-ac5f-990a433bacf4/original-apple-touch-icon.png" rel="apple-touch-icon"/>
 <link as="font" crossorigin="" href="/__l5e/assets-v1/aff62812-e825-4682-95b8-fafc61d73c62/original-fraunces-latin-300-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/__l5e/assets-v1/96fd202e-950e-4a36-a422-ff2a0d8792d7/original-urbanist-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link as="image" fetchpriority="high" href="/__l5e/assets-v1/d5079d3a-9d09-45fb-8c0c-2042d18c16be/biblioteca-bordo-wide.webp" media="(min-width:641px)" rel="preload"/>
+<link as="image" fetchpriority="high" href="/__l5e/assets-v1/b94f3027-c04f-4169-9285-8061959742e1/cena-biblioteca-wide.webp" media="(min-width:641px)" rel="preload"/>
 <link as="image" fetchpriority="high" href="/__l5e/assets-v1/49bc9ea2-8c8f-4581-a334-00952ad62540/biblioteca-bordo-tall.webp" media="(max-width:640px)" rel="preload"/>
 <style>
-/* Only the first fold changes: one cinematic scene (library set, typography, film) in the original palette and fonts. */
-.hero { min-height:100svh; padding-top:118px; }
-.hero .hph { background:var(--ink) url("/__l5e/assets-v1/d5079d3a-9d09-45fb-8c0c-2042d18c16be/biblioteca-bordo-wide.webp") right center/cover no-repeat; }
-.hero .hsl, .hero .hcap { display:none; }
-.hero .hph::after { background:linear-gradient(90deg,rgba(30,10,18,.82) 0%,rgba(30,10,18,.5) 34%,rgba(30,10,18,0) 62%),linear-gradient(0deg,var(--ink) 0%,rgba(30,10,18,.78) 14%,rgba(30,10,18,0) 40%),linear-gradient(180deg,rgba(30,10,18,.72) 0%,rgba(30,10,18,0) 22%); }
-.hero-grid { grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); gap:clamp(24px,4vw,64px); align-items:end; }
-.hero-film { position:relative; justify-self:center; height:min(62svh,640px); aspect-ratio:9/16; margin-bottom:6px; }
-.hero-film::before { content:""; position:absolute; left:-18%; right:-18%; bottom:-34px; height:70px; background:radial-gradient(ellipse at center,rgba(0,0,0,.7),rgba(0,0,0,0) 68%); pointer-events:none; }
-.hero-film::after { content:""; position:absolute; inset:-12px; border:1px solid rgba(246,240,238,.16); pointer-events:none; }
-.hero-film-scene { position:relative; width:100%; height:100%; overflow:hidden; background:var(--ink2); box-shadow:0 0 0 1px rgba(246,240,238,.1),0 44px 90px -28px rgba(0,0,0,.85),0 0 140px -40px rgba(122,31,61,.9); }
+/* First fold follows the approved reference layout: horizontal menu, editorial text column, tall film panel, one library scene. */
+.hd-nav { display:none; }
+.hd .wa-num { display:none; }
+@media(min-width:1100px) {
+  .hd-nav { display:flex; align-items:center; gap:clamp(16px,2.1vw,34px); margin-right:clamp(10px,2vw,30px); font:400 13.5px/1 var(--sans); letter-spacing:.02em; }
+  .hd-nav a { position:relative; padding:8px 0; opacity:.86; transition:opacity .3s; white-space:nowrap; }
+  .hd-nav a::after { content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease); }
+  .hd-nav a:hover { opacity:1; } .hd-nav a:hover::after { transform:scaleX(1); }
+  .hd .burger, .hd .bf { display:none; }
+  .hd .wa-sq { width:auto; display:flex; gap:10px; padding:0 16px; background:transparent; border:1px solid var(--line); color:inherit; font:500 13px/1 var(--sans); white-space:nowrap; }
+  .hd.on-dark .wa-sq { border-color:rgba(246,240,238,.42); }
+  .hd .wa-sq:hover { background:var(--red); border-color:var(--red); color:var(--paper); }
+  .hd .wa-sq svg { width:17px; height:17px; }
+  .hd .wa-num { display:inline; }
+}
+.hero { min-height:100svh; padding:112px 0 0; align-items:center; }
+.hero .hph { background:var(--ink) url("/__l5e/assets-v1/b94f3027-c04f-4169-9285-8061959742e1/cena-biblioteca-wide.webp") center/cover no-repeat; }
+.hero .hsl, .hero .hcap, .hero .hsince, .hero .hero-meta { display:none; }
+.hero .hph::after { background:linear-gradient(90deg,rgba(30,10,18,.9) 0%,rgba(30,10,18,.62) 36%,rgba(30,10,18,.12) 62%,rgba(30,10,18,.3) 100%),linear-gradient(0deg,var(--ink) 0%,rgba(30,10,18,0) 26%),linear-gradient(180deg,rgba(30,10,18,.7) 0%,rgba(30,10,18,0) 20%); }
+.hero .wrap { width:100%; }
+.hero-grid { grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:clamp(24px,5vw,80px); align-items:center; padding-bottom:84px; }
+.hero .eyebrow { color:var(--red-hi); margin-bottom:26px; }
+.hero .eyebrow::before, .hero .eyebrow::after { content:""; width:34px; height:1px; background:currentColor; opacity:.7; flex:0 0 auto; }
+.hero .eyebrow::after { width:64px; opacity:.35; }
+.hero h1 { font-size:clamp(2.7rem,min(5vw,8.6vh),5rem); line-height:1.02; margin-bottom:26px; }
+.hero .lead { margin-bottom:26px; max-width:46ch; }
+.hero-pts { display:flex; flex-wrap:wrap; gap:14px 0; margin:0 0 32px; padding:0; list-style:none; }
+.hero-pts li { display:flex; align-items:center; gap:12px; padding-right:22px; margin-right:22px; border-right:1px solid var(--line-d); font:400 12.5px/1.35 var(--sans); color:var(--mute-d); }
+.hero-pts li:last-child { border:0; margin:0; padding:0; }
+.hero-pts svg { width:26px; height:26px; flex:0 0 auto; color:var(--red-hi); fill:none; stroke:currentColor; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
+.hero-pts b { display:block; font-weight:500; font-size:13.5px; color:var(--paper); }
+.hero-ctas { align-items:center; gap:14px 30px; }
+.hero .btn-link { display:inline-flex; align-items:center; gap:10px; padding:6px 0; font:500 14px/1 var(--sans); color:var(--paper); border-bottom:1px solid rgba(231,184,196,.55); transition:color .3s,border-color .3s; }
+.hero .btn-link:hover { color:var(--red-hi); border-color:var(--red-hi); }
+.hero .hid { margin-top:22px; }
+.hero-scroll { position:absolute; left:var(--pad); bottom:30px; display:inline-flex; align-items:center; gap:14px; font:500 10.5px/1 var(--mono); letter-spacing:.24em; text-transform:uppercase; color:var(--red-hi); opacity:.85; }
+.hero-scroll svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.4; }
+.hero .wrap { position:relative; }
+.hero-film { position:relative; justify-self:center; height:min(74svh,700px); aspect-ratio:9/16; }
+.hero-film-scene { position:relative; width:100%; height:100%; overflow:hidden; background:var(--ink2); box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(246,240,238,.08); }
 .hero-film video,.hero-film-poster { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .hero-film video { opacity:0; transition:opacity .6s ease; }
 .hero-film video.ready { opacity:1; }
-.hero-film-bar { position:absolute; left:0; right:0; bottom:0; z-index:3; display:flex; align-items:center; gap:2px; padding:26px 8px 8px; background:linear-gradient(0deg,rgba(30,10,18,.78),rgba(30,10,18,0)); }
-.hero-film-bar button { display:grid; place-items:center; width:44px; height:44px; color:var(--paper); opacity:.82; transition:opacity .3s,color .3s; }
+.film-big { position:absolute; left:50%; top:50%; z-index:3; width:68px; height:68px; margin:-34px 0 0 -34px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(246,240,238,.85); background:rgba(30,10,18,.34); color:var(--paper); transition:opacity .4s,background .3s,transform .4s var(--ease); }
+.film-big svg { width:22px; height:22px; margin-left:3px; fill:currentColor; }
+.film-big:hover { background:var(--red); transform:scale(1.06); }
+.film-big:focus-visible { outline:2px solid var(--red-hi); outline-offset:4px; }
+.hero-film.is-playing .film-big { opacity:0; pointer-events:none; }
+.hero-film-bar { position:absolute; left:0; right:0; bottom:0; z-index:3; display:flex; align-items:center; gap:2px; padding:34px 10px 6px; background:linear-gradient(0deg,rgba(30,10,18,.82),rgba(30,10,18,0)); color:var(--paper); }
+.hero-film-bar button { display:grid; place-items:center; width:40px; height:44px; opacity:.88; transition:opacity .3s,color .3s; }
 .hero-film-bar button:hover { opacity:1; color:var(--red-hi); }
 .hero-film-bar button:focus-visible { outline:2px solid var(--red-hi); outline-offset:-4px; opacity:1; }
 .hero-film-bar button span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.film-time { font:400 11px/1 var(--mono); letter-spacing:.04em; opacity:.9; margin-left:4px; }
 .hero-film-bar #filmSound { margin-left:auto; }
-.film-progress { position:absolute; left:0; right:0; bottom:0; height:2px; background:rgba(246,240,238,.18); }
+.film-progress { position:absolute; left:18px; right:18px; top:26px; height:2px; background:rgba(246,240,238,.25); }
 .film-progress i { display:block; height:100%; background:var(--red-hi); transform:scaleX(0); transform-origin:left center; }
-.film-status { position:absolute; left:0; right:0; top:calc(100% + 22px); margin:0; font:400 11px/1.5 var(--mono); text-align:center; color:var(--mute-d); }
+.film-status { position:absolute; left:0; right:0; top:calc(100% + 12px); margin:0; font:400 11px/1.5 var(--mono); text-align:center; color:var(--mute-d); }
 .film-status:empty { display:none; }
-.hero .hero-meta { margin-top:clamp(30px,5vh,64px); }
-@media(max-width:980px) { .hero { padding-top:120px; } .hero-grid { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:28px; align-items:center; } .hero-film { height:auto; width:min(100%,270px); justify-self:end; margin-right:12px; } .hero .eyebrow { max-width:100%; } .hero .hph::after { background:linear-gradient(90deg,rgba(30,10,18,.86) 0%,rgba(30,10,18,.55) 48%,rgba(30,10,18,.1) 80%),linear-gradient(0deg,var(--ink) 0%,rgba(30,10,18,.8) 16%,rgba(30,10,18,0) 44%),linear-gradient(180deg,rgba(30,10,18,.72) 0%,rgba(30,10,18,0) 22%); } }
-@media(max-width:640px) { .hero { padding-top:104px; } .hero .hph { background-image:url("/__l5e/assets-v1/49bc9ea2-8c8f-4581-a334-00952ad62540/biblioteca-bordo-tall.webp"); background-position:center bottom; } .hero .hph::after { background:linear-gradient(180deg,rgba(30,10,18,.9) 0%,rgba(30,10,18,.62) 46%,rgba(30,10,18,.12) 74%,var(--ink) 100%); } .hero-grid { grid-template-columns:1fr; gap:54px; } .hero-film { justify-self:center; width:min(70vw,300px); margin:0 0 18px; } .hero .hero-meta { margin-top:34px; } }
-@media(prefers-reduced-motion:reduce) { .hero-film video { transition:none; } }
+@media(max-width:980px) { .hero { padding-top:120px; } .hero-grid { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:28px; } .hero-film { height:auto; width:min(100%,290px); justify-self:end; } .hero-pts li { border:0; margin-right:0; } .hero .hph { background-position:62% center; } .hero .hph::after { background:linear-gradient(90deg,rgba(30,10,18,.92) 0%,rgba(30,10,18,.78) 50%,rgba(30,10,18,.3) 100%),linear-gradient(0deg,var(--ink) 0%,rgba(30,10,18,0) 26%); } }
+@media(max-width:640px) { .hero { padding-top:104px; } .hero .hph { background-image:url("/__l5e/assets-v1/49bc9ea2-8c8f-4581-a334-00952ad62540/biblioteca-bordo-tall.webp"); background-position:center bottom; } .hero .hph::after { background:linear-gradient(180deg,rgba(30,10,18,.9) 0%,rgba(30,10,18,.62) 46%,rgba(30,10,18,.12) 74%,var(--ink) 100%); } .hero-grid { grid-template-columns:1fr; gap:44px; padding-bottom:44px; } .hero-film { justify-self:center; width:min(74vw,320px); } .hero-scroll { display:none; } .hero-pts { flex-direction:column; } .hero-ctas { flex-direction:column; align-items:stretch; } .hero-ctas .btn { flex:none; } .hero .btn-link { align-self:flex-start; } }
+@media(prefers-reduced-motion:reduce) { .hero-film video, .film-big { transition:none; } }
+</style>
+<style>
+/* Sections follow the approved reference composition: numbered eyebrow and title in a left column, content at the right, dark and ivory scenes alternating. */
+.eyebrow.nx::before { content:attr(data-n) " —"; width:auto; height:auto; background:none; color:var(--red); }
+.dark .eyebrow.nx::before { background:none; color:var(--red-hi); }
+.dark .h2 em { color:var(--red-hi); }
+.areas.dark { background:radial-gradient(120% 90% at 0% 0%,var(--ink3) 0%,var(--ink) 58%); }
+.areas .ar-note { color:var(--mute-d); }
+.how.dark { background:radial-gradient(110% 90% at 100% 0%,var(--ink3) 0%,var(--ink2) 55%,var(--ink) 100%); }
+.how-track { height:auto; }
+.how-pin { position:static; height:auto; overflow:visible; padding:clamp(90px,11vw,150px) 0; }
+.how .hw-foot, .how .hs .scene { display:none; }
+.how .hw { transform:none !important; gap:0 8px; }
+.how .hs { opacity:1 !important; transform:none !important; padding-top:48px; }
+.how .hs .dot { background:var(--red-hi); border-color:var(--red-hi); transform:none; }
+.how .hw-line { background:var(--line-d); }
+.how .hw-line i { background:var(--red-hi); transform:none; opacity:.6; }
+.how .hs .num { color:var(--red-hi); background:none; -webkit-text-stroke:0; font:300 2rem/1 var(--serif); opacity:1; }
+.how .hs h4 { color:var(--paper); margin-top:16px; }
+.how .hs p { color:#CDBDC2; }
+.how .hs .det { max-height:none; opacity:1; color:var(--red-hi); }
+.faq.dark { background:var(--ink); }
+.faq.dark details { border-bottom-color:var(--line-d); }
+.faq.dark details:first-child { border-top-color:rgba(246,240,238,.42); }
+.faq.dark summary .n { color:var(--red-hi); }
+.faq.dark summary .pm { border-color:rgba(246,240,238,.34); }
+.faq.dark details .ans { color:#CDBDC2; }
+.form-sec.dark { background:radial-gradient(110% 80% at 0% 100%,var(--ink3) 0%,var(--ink2) 60%); }
+.form-sec.dark .f-grid > * { color:var(--ink); }
+@media(min-width:1101px) {
+  .ab-grid { grid-template-columns:minmax(0,.72fr) minmax(0,1fr) minmax(0,.5fr); gap:clamp(30px,4vw,64px); align-items:center; }
+  .about .h2 { font-size:clamp(2.2rem,3.6vw,3.5rem); }
+  .ab-grid > .pil { display:block; margin:0; border-top:0; border-left:1px solid var(--line); padding-left:clamp(20px,2.4vw,36px); }
+  .ab-grid > .pil div { display:block; padding:24px 0; border-left:0; }
+  .ab-grid > .pil div + div { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+  .ab-grid > .pil b { font-size:1.45rem; }
+  .areas > .wrap { display:grid; grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr); gap:20px clamp(30px,3.6vw,60px); align-items:center; }
+  .how-pin > .wrap { display:grid; grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr); gap:20px clamp(36px,4.5vw,76px); align-items:center; }
+  .areas .head2, .how .head2 { display:block; margin:0; }
+  .areas .h2, .how .h2 { font-size:clamp(2.1rem,3.2vw,3.2rem); line-height:1.06; }
+  .areas .head2 .lead, .how .head2 .lead { margin-top:24px; font-size:.98rem; }
+  .areas .aps { grid-column:2; grid-row:1 / span 2; height:min(88vh,760px); min-height:680px; }
+  .areas .ar-note { grid-column:1; align-self:start; margin:0; }
+  .how-head { margin:0; }
+}
+@media(max-width:1100px) { .ab-grid > .pil { grid-column:1 / -1; margin-top:0; } }
+@media(max-width:980px) { .how .hw { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:34px; } .how .hw-line { display:none; } .how .hs { padding-top:0; } .how .hs .dot { display:none; } }
+@media(max-width:560px) { .how .hw { grid-template-columns:1fr; } }
 </style></head>
 <body class="is-loaded">
 <svg aria-hidden="true" height="0" style="position:absolute" width="0">
@@ -1795,7 +1878,8 @@ details .ans p { margin: 0px 0px 10px; }
 <i aria-hidden="true" class="sig"></i>
 <span>Advocacia e<br/>consultoria jurídica</span>
 </a>
-<a aria-label="WhatsApp" class="sq wa-sq" data-wa="Olá! Vim pelo site da Dias Advocacia e gostaria de conversar sobre um caso." href="https://wa.me/5562999068812?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dias%20Advocacia%20e%20gostaria%20de%20conversar%20sobre%20um%20caso." rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg></a>
+<nav aria-label="Principal" class="hd-nav"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#como">Como Funciona</a><a href="#pasta">Documentos</a><a href="#duvidas">FAQ</a><a href="#contato">Contato</a></nav>
+<a aria-label="WhatsApp" class="sq wa-sq" data-wa="Olá! Vim pelo site da Dias Advocacia e gostaria de conversar sobre um caso." href="https://wa.me/5562999068812?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dias%20Advocacia%20e%20gostaria%20de%20conversar%20sobre%20um%20caso." rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg><span class="wa-num">WhatsApp (62) 99906-8812</span></a>
 <a class="btn btn-line bw bf" href="#formulario">Solicitar atendimento</a>
 <a aria-label="Instagram" class="sq" data-ig=""><svg><use href="#i-ig"></use></svg></a>
 <button aria-controls="mmenu" aria-expanded="false" aria-label="Abrir menu" class="sq burger" id="burger"><i></i><i></i><i></i></button>
@@ -1832,18 +1916,24 @@ details .ans p { margin: 0px 0px 10px; }
 <div class="wrap">
 <div class="hero-grid">
 <div>
-<p class="eyebrow fade-up"><span>Advocacia e consultoria jurídica<span class="hrj"> · <span class="nw">Goiás</span></span></span></p>
-<h1><span class="ln"><span>Por trás de</span></span><span class="ln"><span>cada processo,</span></span><span class="ln"><span><em>uma história.</em></span></span></h1>
+<p class="eyebrow fade-up"><span>Advocacia desde 2014</span></p>
+<h1><span class="ln"><span>Por trás de cada</span></span><span class="ln"><span>processo,</span></span><span class="ln"><span><em>uma história.</em></span></span></h1>
 <p class="hsince fade-up d1">Advocacia desde 2014.</p>
 <p class="lead fade-up d2">Atuação em Direito Empresarial, Trabalhista e Criminal, com orientação jurídica e acompanhamento de demandas judiciais e extrajudiciais. Atendimento presencial em Goiânia/GO, Aracaju/SE e <span class="nw">on-line.</span></p>
+<ul class="hero-pts fade-up d2">
+<li><svg viewbox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zm14 0-3 7a3 3 0 0 0 6 0l-3-7z"></path></svg><span><b>Direito Empresarial</b>Trabalhista · Criminal</span></li>
+<li><svg viewbox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"></path><circle cx="12" cy="9.500" r="2.500"></circle></svg><span><b>Presencial</b>Goiânia e Aracaju</span></li>
+<li><svg viewbox="0 0 24 24"><rect height="12" rx="1" width="18" x="3" y="4"></rect><path d="M8 20h8M12 16v4"></path></svg><span><b>On-line</b>nos outros locais</span></li>
+</ul>
 <div class="hero-ctas fade-up d3">
 <a class="btn btn-red" data-wa="Olá! Vim pelo site da Dias Advocacia e gostaria de conversar sobre um caso." href="https://wa.me/5562999068812?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dias%20Advocacia%20e%20gostaria%20de%20conversar%20sobre%20um%20caso." rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>Contato pelo WhatsApp</a>
-<a class="btn btn-line" href="#formulario">Solicitar atendimento <span class="ar">→</span></a>
+<a class="btn-link" href="#formulario">Solicitar atendimento <span class="ar">→</span></a>
 </div>
 <p class="hid fade-up d3">Vinícius dos Santos Dias <i>|</i> OAB/GO 39.873</p>
 </div>
 
-<div class="hero-film"><div class="hero-film-scene"><img alt="" class="hero-film-poster" fetchpriority="high" height="1280" src="/__l5e/assets-v1/e88672d5-1f02-4592-8cc7-da2f0c672ce0/vinicius-quadro.webp" width="720"/><video aria-label="Vídeo de Vinícius Dias em atuação profissional" data-src="/__l5e/assets-v1/4bdbf7d4-d398-47af-b9cc-15b36c1cd4a4/vinicius-presenca.mp4" height="1280" id="heroVideo" loop="" muted="" playsinline="" poster="/__l5e/assets-v1/e88672d5-1f02-4592-8cc7-da2f0c672ce0/vinicius-quadro.webp" preload="none" width="720"></video><div class="hero-film-bar"><button aria-label="Reproduzir vídeo" aria-pressed="false" id="filmPlay" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M8 5l11 7-11 7z" id="filmPlayIcon"></path></svg><span>Reproduzir</span></button><button aria-label="Ativar som" aria-pressed="false" id="filmSound" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="m16 9 6 6m0-6-6 6" id="filmSoundIcon"></path></svg><span>Ativar som</span></button><div aria-hidden="true" class="film-progress"><i id="filmProgress"></i></div></div></div><p class="film-status" id="filmStatus" role="status"></p></div></div>
+<div class="hero-film"><div class="hero-film-scene"><img alt="" class="hero-film-poster" fetchpriority="high" height="1280" src="/__l5e/assets-v1/e88672d5-1f02-4592-8cc7-da2f0c672ce0/vinicius-quadro.webp" width="720"/><video aria-label="Vídeo de Vinícius Dias em atuação profissional" data-src="/__l5e/assets-v1/4bdbf7d4-d398-47af-b9cc-15b36c1cd4a4/vinicius-presenca.mp4" height="1280" id="heroVideo" loop="" muted="" playsinline="" poster="/__l5e/assets-v1/e88672d5-1f02-4592-8cc7-da2f0c672ce0/vinicius-quadro.webp" preload="none" width="720"></video><button aria-label="Reproduzir vídeo" class="film-big" id="filmBig" type="button"><svg viewbox="0 0 24 24"><path d="M7 4l13 8-13 8z"></path></svg></button><div class="hero-film-bar"><button aria-label="Reproduzir vídeo" aria-pressed="false" id="filmPlay" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M8 5l11 7-11 7z" id="filmPlayIcon"></path></svg><span>Reproduzir</span></button><span class="film-time" id="filmTime">00:00 / 00:25</span><button aria-label="Ativar som" aria-pressed="false" id="filmSound" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="m16 9 6 6m0-6-6 6" id="filmSoundIcon"></path></svg><span>Ativar som</span></button><button aria-label="Tela cheia" id="filmFull" type="button"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>Tela cheia</span></button><div aria-hidden="true" class="film-progress"><i id="filmProgress"></i></div></div></div><p class="film-status" id="filmStatus" role="status"></p></div></div>
+<a class="hero-scroll" href="#atuacao"><svg viewbox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"></path></svg>Role para conhecer</a>
 <div class="hero-meta fade-up d3">
 <div>Atendimento<b>Presencial e online</b></div>
 <div>Áreas<b>Três frentes do Direito</b></div>
@@ -1861,10 +1951,59 @@ details .ans p { margin: 0px 0px 10px; }
 <span class="sheen"></span>
 </div></section>
 <div aria-hidden="true" class="marq"><div class="marq-track" id="marq"><span>Assessoria jurídica mensal</span><span>Habeas corpus</span><span>Contratos empresariais</span><span>Rescisão e FGTS</span><span>Prevenção jurídica</span><span>Audiência de custódia</span><span>Contratos de colaboradores</span><span>Reclamação trabalhista</span><span>Assessoria isolada</span><span>Horas extras</span><span>Defesa da empresa</span><span>Tribunal do Júri</span><span>Assessoria jurídica mensal</span><span>Habeas corpus</span><span>Contratos empresariais</span><span>Rescisão e FGTS</span><span>Prevenção jurídica</span><span>Audiência de custódia</span><span>Contratos de colaboradores</span><span>Reclamação trabalhista</span><span>Assessoria isolada</span><span>Horas extras</span><span>Defesa da empresa</span><span>Tribunal do Júri</span></div></div>
-<section class="areas" id="atuacao">
+<section class="about" id="sobre">
+<div class="wrap ab-grid">
+<div class="ab-col rv" id="abCol">
+<div class="ab-card">
+<span class="lines"></span>
+<img alt="" class="lg" height="354" loading="eager" src="/__l5e/assets-v1/85008308-8e20-4da7-901b-9405a0e3fa19/original-logo-white-600.png" width="600"/>
+<figure class="por"><img alt="Vinícius dos Santos Dias, advogado" decoding="async" fetchpriority="low" height="1124" loading="eager" src="/__l5e/assets-v1/f1ec7e9e-cd45-4951-bc9f-b5f100db4bc4/original-vinicius-900.webp" width="900"/></figure>
+<div class="ab-tagx">DESDE 2014<b>Advocacia em Goiânia</b></div>
+</div>
+</div>
+<div class="ab-txt">
+<p class="eyebrow rv nx" data-n="01">O advogado</p>
+<h2 class="h2 rv">Vinícius dos Santos Dias, <em>advogado.</em></h2>
+<p class="ab-oab rv" data-oab=""><i></i><span data-oab-txt="">OAB/GO 39.873</span></p>
+<p class="lead rv">Minha escolha pelo Direito começou a se formar ainda na infância, a partir da inquietação diante das injustiças e do interesse em compreender como ajudar as pessoas a defender seus direitos. Essa identificação acompanhou meu crescimento e se consolidou na decisão de seguir a advocacia.</p>
+<p class="rv">Sou graduado em Direito pela Universidade de Uberaba (UNIUBE), com conclusão do curso em dezembro de 2013 e colação de grau em janeiro de 2014. Fui aprovado no Exame da Ordem ainda durante a graduação e exerço a advocacia desde maio de 2014.</p>
+<details class="ab-more rv">
+<summary><span class="pm"></span><span class="t1">Continuar lendo</span><span class="t2">Mostrar menos</span></summary>
+<div class="ab-rest">
+<p>Ao longo da formação acadêmica, o contato com a prática jurídica complementou os estudos e contribuiu para minha compreensão da responsabilidade envolvida na profissão. Iniciei minha trajetória como advogado com atuação voltada às relações trabalhistas, acompanhando questões do ambiente empresarial e das relações de trabalho.</p>
+<p>Desde o início de 2016, exerço a advocacia de forma autônoma. Essa trajetória envolve o contato com diferentes realidades e a compreensão de que cada demanda precisa ser examinada a partir de seus próprios fatos, documentos e fundamentos jurídicos.</p>
+<p>Na condução do trabalho, valorizo a escuta, a análise individualizada e a comunicação clara. Entendo que a orientação jurídica deve permitir ao cliente compreender sua situação, os caminhos possíveis e os riscos envolvidos, para que suas decisões sejam tomadas de maneira informada.</p>
+<p>Com escritório em Goiânia/GO, realizo atendimento presencial e on-line na capital e em Municípios do interior do Estado, além de atuar em demandas em todo o território nacional.</p>
+</div>
+</details>
+<div class="ab-links rv">
+<a class="btn btn-dark" data-wa="Olá! Vim pelo site da Dias Advocacia e gostaria de agendar um atendimento." href="https://wa.me/5562999068812?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dias%20Advocacia%20e%20gostaria%20de%20agendar%20um%20atendimento." rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>Agendar atendimento</a>
+<a class="btn btn-line" data-ig=""><svg><use href="#i-ig"></use></svg>Instagram</a>
+</div>
+</div>
+<div class="pil rv">
+<div><b><em>2014</em></b><span>Advocacia desde maio, com a OAB conquistada ainda na graduação.</span></div>
+<div><b><em>2016</em></b><span>Advocacia autônoma, com análise individual de cada caso.</span></div>
+<div class="pl-uf"><b><em>Goiânia/GO</em> <em class="nw">e Aracaju/SE</em></b><span>Capital, interior de Goiás e de Sergipe e demandas em todo o Brasil.</span></div>
+</div>
+</div>
+<div class="wrap ab-gal">
+<div class="ab-gal-h">
+<div><p class="eyebrow rv">Na prática</p><p class="h3 rv">Do estudo <em>à tribuna.</em></p></div>
+<p class="rv">Escritório em Goiânia, atuação na capital, no interior do Estado e em demandas de <span class="nw">todo o Brasil.</span></p>
+</div>
+<div class="gal">
+<figure class="rv"><div class="ph"><img alt="Vinícius Dias lendo em uma biblioteca jurídica" height="1013" loading="lazy" src="/__l5e/assets-v1/8d5b3da8-a3a4-4008-b642-491eea878cdf/original-vd-biblioteca-760.webp" width="760"/></div><figcaption><small>01</small>Estudo de cada caso, a partir dos seus próprios fundamentos.</figcaption></figure>
+<figure class="rv"><div class="ph"><img alt="Vinícius Dias em sua mesa no escritório" height="1013" loading="lazy" src="/__l5e/assets-v1/539067e9-9a25-401a-b026-8de2d225e35b/original-vd-escritorio-760.webp" width="760"/></div><figcaption><small>02</small>No escritório em Goiânia, com atendimento presencial e on-line.</figcaption></figure>
+<figure class="rv"><div class="ph"><img alt="Vinícius Dias de beca no Tribunal de Justiça de Goiás" height="1013" loading="lazy" src="/__l5e/assets-v1/66106d09-9fe8-44dd-a594-a477978bd4d8/original-vd-tribunal-760.webp" width="760"/></div><figcaption><small>03</small>De beca no Tribunal de Justiça de Goiás, <span class="nw">câmara criminal.</span></figcaption></figure>
+<figure class="rv"><div class="ph"><img alt="Vinícius Dias com um certificado na Assembleia Legislativa de Goiás" height="1013" loading="lazy" src="/__l5e/assets-v1/81c934f1-2107-4b62-b27d-1717e7d5f29d/original-vd-assembleia-760.webp" width="760"/></div><figcaption><small>04</small>Na Assembleia Legislativa <span class="nw">de Goiás.</span></figcaption></figure>
+</div>
+</div>
+</section>
+<section class="areas dark" data-dark="" id="atuacao">
 <div class="wrap">
 <div class="head2">
-<div><p class="eyebrow rv">Áreas de atuação</p><h2 class="h2 rv">Diferentes áreas do Direito. <em><span class="nw">O mesmo</span> compromisso com cada caso.</em></h2></div>
+<div><p class="eyebrow rv nx" data-n="02">Áreas de atuação</p><h2 class="h2 rv">Diferentes áreas do Direito. <em><span class="nw">O mesmo</span> compromisso com cada caso.</em></h2></div>
 <p class="lead rv">A atuação do escritório abrange diferentes áreas do Direito, considerando as particularidades de cada situação. O trabalho é desenvolvido a partir da análise individualizada dos fatos, da orientação jurídica e da definição das medidas adequadas a cada caso. Conheça as áreas de atuação da Dias Advocacia.</p>
 </div>
 <div class="aps rv" id="aps" style="--ow: 653px;"><article aria-label="Empresarial" class="ap on" data-i="0" tabindex="0">
@@ -1893,55 +2032,6 @@ details .ans p { margin: 0px 0px 10px; }
 <div class="rb"><div class="rbi"><p class="r">Prisão em flagrante, intimação para depor ou uma ação penal em andamento: quanto antes a defesa entra, mais caminhos ficam abertos.</p><ul class="r"><li>Prisão em flagrante e audiência de custódia</li><li>Inquérito policial e depoimentos</li><li>Resposta à acusação e defesa na ação penal</li><li>Habeas corpus e liberdade provisória</li><li>Tribunal do Júri e recursos</li></ul>
 <a class="btn btn-red r" href="https://wa.me/5562999068812?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dias%20Advocacia.%20Assunto%3A%20Criminal." rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>Conversar sobre isso</a></div></div></div></article></div>
 <p class="ar-note rv">Não encontrou o seu assunto? Envie mesmo assim. Se não for da área do escritório, você recebe a indicação de um colega de confiança.</p>
-</div>
-</section>
-<section class="about" id="sobre">
-<div class="wrap ab-grid">
-<div class="ab-col rv" id="abCol">
-<div class="ab-card">
-<span class="lines"></span>
-<img alt="" class="lg" height="354" loading="eager" src="/__l5e/assets-v1/85008308-8e20-4da7-901b-9405a0e3fa19/original-logo-white-600.png" width="600"/>
-<figure class="por"><img alt="Vinícius dos Santos Dias, advogado" decoding="async" fetchpriority="low" height="1124" loading="eager" src="/__l5e/assets-v1/f1ec7e9e-cd45-4951-bc9f-b5f100db4bc4/original-vinicius-900.webp" width="900"/></figure>
-<div class="ab-tagx">DESDE 2014<b>Advocacia em Goiânia</b></div>
-</div>
-</div>
-<div class="ab-txt">
-<p class="eyebrow rv">O advogado</p>
-<h2 class="h2 rv">Vinícius dos Santos Dias, <em>advogado.</em></h2>
-<p class="ab-oab rv" data-oab=""><i></i><span data-oab-txt="">OAB/GO 39.873</span></p>
-<p class="lead rv">Minha escolha pelo Direito começou a se formar ainda na infância, a partir da inquietação diante das injustiças e do interesse em compreender como ajudar as pessoas a defender seus direitos. Essa identificação acompanhou meu crescimento e se consolidou na decisão de seguir a advocacia.</p>
-<p class="rv">Sou graduado em Direito pela Universidade de Uberaba (UNIUBE), com conclusão do curso em dezembro de 2013 e colação de grau em janeiro de 2014. Fui aprovado no Exame da Ordem ainda durante a graduação e exerço a advocacia desde maio de 2014.</p>
-<details class="ab-more rv">
-<summary><span class="pm"></span><span class="t1">Continuar lendo</span><span class="t2">Mostrar menos</span></summary>
-<div class="ab-rest">
-<p>Ao longo da formação acadêmica, o contato com a prática jurídica complementou os estudos e contribuiu para minha compreensão da responsabilidade envolvida na profissão. Iniciei minha trajetória como advogado com atuação voltada às relações trabalhistas, acompanhando questões do ambiente empresarial e das relações de trabalho.</p>
-<p>Desde o início de 2016, exerço a advocacia de forma autônoma. Essa trajetória envolve o contato com diferentes realidades e a compreensão de que cada demanda precisa ser examinada a partir de seus próprios fatos, documentos e fundamentos jurídicos.</p>
-<p>Na condução do trabalho, valorizo a escuta, a análise individualizada e a comunicação clara. Entendo que a orientação jurídica deve permitir ao cliente compreender sua situação, os caminhos possíveis e os riscos envolvidos, para que suas decisões sejam tomadas de maneira informada.</p>
-<p>Com escritório em Goiânia/GO, realizo atendimento presencial e on-line na capital e em Municípios do interior do Estado, além de atuar em demandas em todo o território nacional.</p>
-</div>
-</details>
-<div class="pil rv">
-<div><b><em>2014</em></b><span>Advocacia desde maio, com a OAB conquistada ainda na graduação.</span></div>
-<div><b><em>2016</em></b><span>Advocacia autônoma, com análise individual de cada caso.</span></div>
-<div class="pl-uf"><b><em>Goiânia/GO</em> <em class="nw">e Aracaju/SE</em></b><span>Capital, interior de Goiás e de Sergipe e demandas em todo o Brasil.</span></div>
-</div>
-<div class="ab-links rv">
-<a class="btn btn-dark" data-wa="Olá! Vim pelo site da Dias Advocacia e gostaria de agendar um atendimento." href="https://wa.me/5562999068812?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dias%20Advocacia%20e%20gostaria%20de%20agendar%20um%20atendimento." rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>Agendar atendimento</a>
-<a class="btn btn-line" data-ig=""><svg><use href="#i-ig"></use></svg>Instagram</a>
-</div>
-</div>
-</div>
-<div class="wrap ab-gal">
-<div class="ab-gal-h">
-<div><p class="eyebrow rv">Na prática</p><p class="h3 rv">Do estudo <em>à tribuna.</em></p></div>
-<p class="rv">Escritório em Goiânia, atuação na capital, no interior do Estado e em demandas de <span class="nw">todo o Brasil.</span></p>
-</div>
-<div class="gal">
-<figure class="rv"><div class="ph"><img alt="Vinícius Dias lendo em uma biblioteca jurídica" height="1013" loading="lazy" src="/__l5e/assets-v1/8d5b3da8-a3a4-4008-b642-491eea878cdf/original-vd-biblioteca-760.webp" width="760"/></div><figcaption><small>01</small>Estudo de cada caso, a partir dos seus próprios fundamentos.</figcaption></figure>
-<figure class="rv"><div class="ph"><img alt="Vinícius Dias em sua mesa no escritório" height="1013" loading="lazy" src="/__l5e/assets-v1/539067e9-9a25-401a-b026-8de2d225e35b/original-vd-escritorio-760.webp" width="760"/></div><figcaption><small>02</small>No escritório em Goiânia, com atendimento presencial e on-line.</figcaption></figure>
-<figure class="rv"><div class="ph"><img alt="Vinícius Dias de beca no Tribunal de Justiça de Goiás" height="1013" loading="lazy" src="/__l5e/assets-v1/66106d09-9fe8-44dd-a594-a477978bd4d8/original-vd-tribunal-760.webp" width="760"/></div><figcaption><small>03</small>De beca no Tribunal de Justiça de Goiás, <span class="nw">câmara criminal.</span></figcaption></figure>
-<figure class="rv"><div class="ph"><img alt="Vinícius Dias com um certificado na Assembleia Legislativa de Goiás" height="1013" loading="lazy" src="/__l5e/assets-v1/81c934f1-2107-4b62-b27d-1717e7d5f29d/original-vd-assembleia-760.webp" width="760"/></div><figcaption><small>04</small>Na Assembleia Legislativa <span class="nw">de Goiás.</span></figcaption></figure>
-</div>
 </div>
 </section>
 <section class="dark" data-dark="" id="dias">
@@ -1982,48 +2072,13 @@ details .ans p { margin: 0px 0px 10px; }
 </div>
 </div>
 </section>
-<section class="pt" id="pasta">
-<div class="wrap">
-<div class="head2">
-<div><p class="eyebrow rv">Monte sua pasta</p><h2 class="h2 rv">O que levar <em>para a primeira conversa.</em></h2></div>
-<p class="lead rv">Escolha a sua situação e veja os documentos chegando na pasta. Toque no que você já tem e envie a lista pelo WhatsApp: a conversa começa muito mais rápida.</p>
-</div>
-<div class="pt-grid">
-<div class="pt-side rv">
-<div class="pt-tabs" id="ptTabs" role="tablist"><button class="pt-tab" data-i="0" role="tab" type="button"><small>01</small><span>Empresarial</span><em>3 SITUAÇÕES</em></button><button class="pt-tab" data-i="1" role="tab" type="button"><small>02</small><span>Trabalhista</span><em>4 SITUAÇÕES</em></button><button class="pt-tab" data-i="2" role="tab" type="button"><small>03</small><span>Criminal</span><em>3 SITUAÇÕES</em></button></div>
-<div class="pt-sits" id="ptSits"></div>
-</div>
-<div class="pt-main rv">
-<div class="pt-w" id="ptW" style="--pth: 565px;">
-<div class="pt-stage" id="ptStage" style="--s: 1.115;">
-<div class="pf" id="pf">
-<span class="pf-tab"></span>
-<div class="pf-back"></div>
-<div class="pf-docs" id="pfDocs"></div>
-<div class="pf-front"><i class="sig"></i><div class="lb"><small>PASTA DE ATENDIMENTO</small><b id="pfLb">Situação</b><span id="pfCt">0 DOCUMENTOS</span></div><span class="sheen2"></span></div>
-<div class="pf-stamp">Pasta pronta<small>TUDO SEPARADO</small></div>
-</div>
-</div>
-<p class="pt-hint" id="ptHint">TOQUE NOS DOCUMENTOS QUE VOCÊ JÁ TEM</p>
-</div>
-<div class="pt-bar">
-<div class="pt-prog"><p><b id="ptN">0</b> de <span id="ptT">5</span> documentos separados</p><span class="bar"><i id="ptBar"></i></span></div>
-<div class="pt-bts">
-<a class="btn btn-red" href="#" id="ptWa" rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>Enviar minha pasta</a>
-<button class="btn btn-line" id="ptCopy" type="button">Copiar lista</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="how" id="como">
+<section class="how dark" data-dark="" id="como">
 <div class="how-track" id="howTrack">
 <div class="how-pin">
 <div class="wrap">
 <div class="how-head">
 <div class="head2">
-<div><p class="eyebrow rv">Como funciona</p><h2 class="h2 rv">Do primeiro contato <em>à solução.</em></h2></div>
+<div><p class="eyebrow rv nx" data-n="03">Como funciona</p><h2 class="h2 rv">Do primeiro contato <em>à solução.</em></h2></div>
 <p class="lead rv">O mesmo caminho vale para a assessoria de uma empresa, uma questão trabalhista ou uma defesa criminal: você entende o caso, as opções e os custos antes de qualquer passo.</p>
 </div>
 </div>
@@ -2064,6 +2119,47 @@ details .ans p { margin: 0px 0px 10px; }
 </div>
 </div>
 </section>
+<section class="pt" id="pasta">
+<div class="wrap">
+<div class="head2">
+<div><p class="eyebrow rv nx" data-n="04">Monte sua pasta</p><h2 class="h2 rv">O que levar <em>para a primeira conversa.</em></h2></div>
+<p class="lead rv">Escolha a sua situação e veja os documentos chegando na pasta. Toque no que você já tem e envie a lista pelo WhatsApp: a conversa começa muito mais rápida.</p>
+</div>
+<div class="pt-grid">
+<div class="pt-side rv">
+<div class="pt-tabs" id="ptTabs" role="tablist"><button class="pt-tab" data-i="0" role="tab" type="button"><small>01</small><span>Empresarial</span><em>3 SITUAÇÕES</em></button><button class="pt-tab" data-i="1" role="tab" type="button"><small>02</small><span>Trabalhista</span><em>4 SITUAÇÕES</em></button><button class="pt-tab" data-i="2" role="tab" type="button"><small>03</small><span>Criminal</span><em>3 SITUAÇÕES</em></button></div>
+<div class="pt-sits" id="ptSits"></div>
+</div>
+<div class="pt-main rv">
+<div class="pt-w" id="ptW" style="--pth: 565px;">
+<div class="pt-stage" id="ptStage" style="--s: 1.115;">
+<div class="pf" id="pf">
+<span class="pf-tab"></span>
+<div class="pf-back"></div>
+<div class="pf-docs" id="pfDocs"></div>
+<div class="pf-front"><i class="sig"></i><div class="lb"><small>PASTA DE ATENDIMENTO</small><b id="pfLb">Situação</b><span id="pfCt">0 DOCUMENTOS</span></div><span class="sheen2"></span></div>
+<div class="pf-stamp">Pasta pronta<small>TUDO SEPARADO</small></div>
+</div>
+</div>
+<p class="pt-hint" id="ptHint">TOQUE NOS DOCUMENTOS QUE VOCÊ JÁ TEM</p>
+</div>
+<div class="pt-bar">
+<div class="pt-prog"><p><b id="ptN">0</b> de <span id="ptT">5</span> documentos separados</p><span class="bar"><i id="ptBar"></i></span></div>
+<div class="pt-bts">
+<a class="btn btn-red" href="#" id="ptWa" rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>Enviar minha pasta</a>
+<button class="btn btn-line" id="ptCopy" type="button">Copiar lista</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="faq dark" data-dark="" id="duvidas">
+<div class="wrap faq-grid">
+<div><p class="eyebrow rv nx" data-n="05">Dúvidas</p><h2 class="h2 rv">Antes de <em>conversar.</em></h2></div>
+<div class="rv" id="faqL"><details><summary><span class="n">01</span><span>Minha empresa precisa de advogado mesmo sem ter processo?</span><span class="pm"></span></summary><div class="ans"><p>Sim, e esse é o melhor momento. A assessoria preventiva revisa contratos, rotinas de RH e riscos antes que virem ação judicial. Pode ser mensal, com acompanhamento contínuo, ou isolada, para uma demanda específica.</p></div></details><details><summary><span class="n">02</span><span>Vocês atendem empresas e trabalhadores?</span><span class="pm"></span></summary><div class="ans"><p>Sim. Na área trabalhista o escritório atua para o empregador e para o empregado. Em cada caso, representa apenas um dos lados, com estratégia e sigilo próprios.</p></div></details><details><summary><span class="n">03</span><span>Fui demitido. Como sei se recebi tudo certo?</span><span class="pm"></span></summary><div class="ans"><p>Traga o termo de rescisão, os contracheques e o extrato do FGTS. A conferência mostra se faltam verbas, horas extras ou depósitos. O prazo para entrar com a ação é de 2 anos depois do fim do contrato.</p></div></details><details><summary><span class="n">04</span><span>Eu ou um familiar foi preso. O que fazer?</span><span class="pm"></span></summary><div class="ans"><p>Procure um advogado imediatamente. A pessoa presa em flagrante deve ser apresentada ao juiz em até 24 horas, na audiência de custódia, e a defesa pode atuar desde esse momento para pedir a liberdade. Evite prestar depoimento sem orientação.</p></div></details><details><summary><span class="n">05</span><span>Quanto custa?</span><span class="pm"></span></summary><div class="ans"><p>Os honorários seguem a tabela da OAB/GO e variam conforme o caso. Antes de qualquer passo, você recebe a proposta por escrito e decide com calma.</p></div></details><details><summary><span class="n">06</span><span>O atendimento pode ser online?</span><span class="pm"></span></summary><div class="ans"><p>Sim. O atendimento é presencial, com hora marcada, ou online, por WhatsApp e videochamada. Os documentos podem ser enviados por foto ou PDF.</p></div></details></div>
+</div>
+</section>
 <section class="mani dark" data-dark="" id="manifesto">
 <span aria-hidden="true" class="bgm"></span>
 <div class="wrap">
@@ -2072,10 +2168,10 @@ details .ans p { margin: 0px 0px 10px; }
 <p class="mani-s">DIAS · ADVOCACIA E CONSULTORIA JURÍDICA</p>
 </div>
 </section>
-<section class="form-sec" id="formulario">
+<section class="form-sec dark" data-dark="" id="formulario">
 <div class="wrap">
 <div class="head2">
-<div><p class="eyebrow rv">Solicitar atendimento</p><h2 class="h2 rv">Conte o que aconteceu <em>em cinco passos.</em></h2></div>
+<div><p class="eyebrow rv nx" data-n="06">Solicitar atendimento</p><h2 class="h2 rv">Conte o que aconteceu <em>em cinco passos.</em></h2></div>
 <p class="lead rv">As respostas montam a sua ficha de atendimento, que segue pronta para o WhatsApp do escritório. Leva dois minutos e você não precisa saber termos jurídicos.</p>
 </div>
 <div class="f-grid">
@@ -2157,12 +2253,6 @@ details .ans p { margin: 0px 0px 10px; }
 <div class="map" data-src="https://www.google.com/maps?q=Rua+C-124,+233+Jardim+Am%C3%A9rica,+Goi%C3%A2nia+-+GO,+74255-320&amp;z=15&amp;output=embed" id="map">
 <div class="mcard"><small>ESCRITÓRIO E LOCALIZAÇÃO</small><h3>Jardim América, Goiânia/GO</h3><p>Rua C-124, Qd. 233, Lt. 16, Casa 02 · <span class="nw">CEP 74.255-320.</span> Atendimento presencial com hora marcada e online, com atuação em todo o Brasil. Em Aracaju/SE, para atendimento presencial, solicite o local pelo WhatsApp.</p><a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+C-124,+233+Jardim+Am%C3%A9rica,+Goi%C3%A2nia+-+GO,+74255-320" rel="noopener" target="_blank">Abrir no Google Maps <span class="ar">→</span></a></div>
 <div class="mwin" id="mwin"><span class="mpin"></span></div>
-</div>
-</section>
-<section class="faq" id="duvidas">
-<div class="wrap faq-grid">
-<div><p class="eyebrow rv">Dúvidas</p><h2 class="h2 rv">Antes de <em>conversar.</em></h2></div>
-<div class="rv" id="faqL"><details><summary><span class="n">01</span><span>Minha empresa precisa de advogado mesmo sem ter processo?</span><span class="pm"></span></summary><div class="ans"><p>Sim, e esse é o melhor momento. A assessoria preventiva revisa contratos, rotinas de RH e riscos antes que virem ação judicial. Pode ser mensal, com acompanhamento contínuo, ou isolada, para uma demanda específica.</p></div></details><details><summary><span class="n">02</span><span>Vocês atendem empresas e trabalhadores?</span><span class="pm"></span></summary><div class="ans"><p>Sim. Na área trabalhista o escritório atua para o empregador e para o empregado. Em cada caso, representa apenas um dos lados, com estratégia e sigilo próprios.</p></div></details><details><summary><span class="n">03</span><span>Fui demitido. Como sei se recebi tudo certo?</span><span class="pm"></span></summary><div class="ans"><p>Traga o termo de rescisão, os contracheques e o extrato do FGTS. A conferência mostra se faltam verbas, horas extras ou depósitos. O prazo para entrar com a ação é de 2 anos depois do fim do contrato.</p></div></details><details><summary><span class="n">04</span><span>Eu ou um familiar foi preso. O que fazer?</span><span class="pm"></span></summary><div class="ans"><p>Procure um advogado imediatamente. A pessoa presa em flagrante deve ser apresentada ao juiz em até 24 horas, na audiência de custódia, e a defesa pode atuar desde esse momento para pedir a liberdade. Evite prestar depoimento sem orientação.</p></div></details><details><summary><span class="n">05</span><span>Quanto custa?</span><span class="pm"></span></summary><div class="ans"><p>Os honorários seguem a tabela da OAB/GO e variam conforme o caso. Antes de qualquer passo, você recebe a proposta por escrito e decide com calma.</p></div></details><details><summary><span class="n">06</span><span>O atendimento pode ser online?</span><span class="pm"></span></summary><div class="ans"><p>Sim. O atendimento é presencial, com hora marcada, ou online, por WhatsApp e videochamada. Os documentos podem ser enviados por foto ou PDF.</p></div></details></div>
 </div>
 </section>
 </main>
