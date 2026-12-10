@@ -19,6 +19,8 @@ import { Route as DocumentosRouteImport } from './routes/documentos'
 import { Route as FichaDeAtendimentoRouteImport } from './routes/ficha-de-atendimento'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as ConhecimentoJuridicoIndexRouteImport } from './routes/conhecimento-juridico.index'
+import { Route as ConhecimentoJuridicoSlugRouteImport } from './routes/conhecimento-juridico.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +72,18 @@ const SobreRoute = SobreRouteImport.update({
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConhecimentoJuridicoIndexRoute =
+  ConhecimentoJuridicoIndexRouteImport.update({
+    id: '/conhecimento-juridico/',
+    path: '/conhecimento-juridico/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ConhecimentoJuridicoSlugRoute =
+  ConhecimentoJuridicoSlugRouteImport.update({
+    id: '/conhecimento-juridico/$slug',
+    path: '/conhecimento-juridico/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +96,8 @@ export interface FileRoutesByFullPath {
   '/ficha-de-atendimento': typeof FichaDeAtendimentoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/conhecimento-juridico/$slug': typeof ConhecimentoJuridicoSlugRoute
+  '/conhecimento-juridico/': typeof ConhecimentoJuridicoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +110,8 @@ export interface FileRoutesByTo {
   '/ficha-de-atendimento': typeof FichaDeAtendimentoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/conhecimento-juridico/$slug': typeof ConhecimentoJuridicoSlugRoute
+  '/conhecimento-juridico': typeof ConhecimentoJuridicoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +125,8 @@ export interface FileRoutesById {
   '/ficha-de-atendimento': typeof FichaDeAtendimentoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/conhecimento-juridico/$slug': typeof ConhecimentoJuridicoSlugRoute
+  '/conhecimento-juridico/': typeof ConhecimentoJuridicoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +141,8 @@ export interface FileRouteTypes {
     | '/ficha-de-atendimento'
     | '/privacidade'
     | '/sobre'
+    | '/conhecimento-juridico/$slug'
+    | '/conhecimento-juridico/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +155,8 @@ export interface FileRouteTypes {
     | '/ficha-de-atendimento'
     | '/privacidade'
     | '/sobre'
+    | '/conhecimento-juridico/$slug'
+    | '/conhecimento-juridico'
   id:
     | '__root__'
     | '/'
@@ -145,6 +169,8 @@ export interface FileRouteTypes {
     | '/ficha-de-atendimento'
     | '/privacidade'
     | '/sobre'
+    | '/conhecimento-juridico/$slug'
+    | '/conhecimento-juridico/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +184,8 @@ export interface RootRouteChildren {
   FichaDeAtendimentoRoute: typeof FichaDeAtendimentoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
+  ConhecimentoJuridicoSlugRoute: typeof ConhecimentoJuridicoSlugRoute
+  ConhecimentoJuridicoIndexRoute: typeof ConhecimentoJuridicoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +260,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/conhecimento-juridico/': {
+      id: '/conhecimento-juridico/'
+      path: '/conhecimento-juridico'
+      fullPath: '/conhecimento-juridico/'
+      preLoaderRoute: typeof ConhecimentoJuridicoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conhecimento-juridico/$slug': {
+      id: '/conhecimento-juridico/$slug'
+      path: '/conhecimento-juridico/$slug'
+      fullPath: '/conhecimento-juridico/$slug'
+      preLoaderRoute: typeof ConhecimentoJuridicoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +288,8 @@ const rootRouteChildren: RootRouteChildren = {
   FichaDeAtendimentoRoute: FichaDeAtendimentoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
+  ConhecimentoJuridicoSlugRoute: ConhecimentoJuridicoSlugRoute,
+  ConhecimentoJuridicoIndexRoute: ConhecimentoJuridicoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

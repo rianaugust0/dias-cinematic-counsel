@@ -1,4 +1,5 @@
 // One HTML part per section of the preserved site; a page is an ordered list of parts.
+import { ARTICLES } from "./articles";
 import sprite from "./parts/sprite.html?raw";
 import header from "./parts/header.html?raw";
 import mmenu from "./parts/mmenu.html?raw";
@@ -10,9 +11,19 @@ import barSobre from "./parts/bar-sobre.html?raw";
 import barAtuacao from "./parts/bar-atuacao.html?raw";
 import barCalendario from "./parts/bar-calendario.html?raw";
 import barDocumentos from "./parts/bar-documentos.html?raw";
-import barFicha from "./parts/bar-ficha.html?raw";
 import barPrivacidade from "./parts/bar-privacidade.html?raw";
-import situacoes from "./parts/situacoes.html?raw";
+import areasHome from "./parts/areas-home.html?raw";
+import escolha from "./parts/escolha.html?raw";
+import trajetoria from "./parts/trajetoria.html?raw";
+import metodo from "./parts/metodo.html?raw";
+import pratica from "./parts/pratica.html?raw";
+import onde from "./parts/onde.html?raw";
+import ctxEmpresarial from "./parts/ctx-empresarial.html?raw";
+import ctxTrabalhista from "./parts/ctx-trabalhista.html?raw";
+import ctxCriminal from "./parts/ctx-criminal.html?raw";
+import infoEmpresarial from "./parts/info-empresarial.html?raw";
+import infoTrabalhista from "./parts/info-trabalhista.html?raw";
+import infoCriminal from "./parts/info-criminal.html?raw";
 import situacoesEmpresarial from "./parts/situacoes-empresarial.html?raw";
 import situacoesTrabalhista from "./parts/situacoes-trabalhista.html?raw";
 import situacoesCriminal from "./parts/situacoes-criminal.html?raw";
@@ -27,7 +38,6 @@ import duvidas from "./parts/duvidas.html?raw";
 import duvidasEmpresarial from "./parts/duvidas-empresarial.html?raw";
 import duvidasTrabalhista from "./parts/duvidas-trabalhista.html?raw";
 import duvidasCriminal from "./parts/duvidas-criminal.html?raw";
-import formulario from "./parts/formulario.html?raw";
 import privacidade from "./parts/privacidade.html?raw";
 import contato from "./parts/contato.html?raw";
 import footer from "./parts/footer.html?raw";
@@ -43,19 +53,18 @@ export type SitePageName =
   | "criminal"
   | "calendario"
   | "documentos"
-  | "ficha"
   | "privacidade";
 
 const MAIN: Record<SitePageName, string[]> = {
-  home: [inicio, situacoes, advogado, como, duvidas, contato],
+  // Areas come right after the first fold for ad visitors; the lawyer's story follows in chapters.
+  home: [inicio, areasHome, escolha, trajetoria, metodo, manifesto, pratica, onde, duvidas, contato],
   sobre: [barSobre, sobre, manifesto, contato],
   atuacao: [barAtuacao, atuacao, contato],
-  empresarial: [lpEmpresarial, situacoesEmpresarial, advogado, como, duvidasEmpresarial, contato],
-  trabalhista: [lpTrabalhista, situacoesTrabalhista, advogado, como, duvidasTrabalhista, contato],
-  criminal: [lpCriminal, situacoesCriminal, advogado, como, duvidasCriminal, contato],
+  empresarial: [lpEmpresarial, ctxEmpresarial, situacoesEmpresarial, infoEmpresarial, como, advogado, duvidasEmpresarial, contato],
+  trabalhista: [lpTrabalhista, ctxTrabalhista, situacoesTrabalhista, infoTrabalhista, como, advogado, duvidasTrabalhista, contato],
+  criminal: [lpCriminal, ctxCriminal, situacoesCriminal, infoCriminal, como, advogado, duvidasCriminal, contato],
   calendario: [barCalendario, dias, contato],
   documentos: [barDocumentos, pasta, contato],
-  ficha: [barFicha, formulario, contato],
   privacidade: [barPrivacidade, privacidade, contato],
 };
 
@@ -64,5 +73,11 @@ const AFTER = [footer, waF, mbar].join("");
 
 /** The full markup of one page: shared header, the page's sections, shared footer. */
 export function siteHtml(page: SitePageName): string {
-  return `${BEFORE}<main id="conteudo">${MAIN[page].join("")}</main>${AFTER}`;
+  return siteShell(MAIN[page].join(""));
+}
+
+/** Any content inside the shared header and footer; the articles link shows only once an article exists. */
+export function siteShell(inner: string): string {
+  const after = AFTER.replace("<!--artigos-->", ARTICLES.length ? '<li><a href="/conhecimento-juridico">Conhecimento jurídico</a></li>' : "");
+  return `${BEFORE}<main id="conteudo">${inner}${inner.includes('id="contato"') ? "" : contato}</main>${after}`;
 }

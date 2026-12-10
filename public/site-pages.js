@@ -18,7 +18,7 @@
   function shown(el) { return !!el && el.getClientRects().length > 0; }
 
   // A section that is not on this page is reached at the page that owns it.
-  var OWNER = { sobre: '/sobre', manifesto: '/sobre', atuacao: '/atuacao', dias: '/calendario-juridico', pasta: '/documentos', formulario: '/ficha-de-atendimento', privacidade: '/privacidade' };
+  var OWNER = { sobre: '/sobre', manifesto: '/sobre', atuacao: '/atuacao', dias: '/calendario-juridico', pasta: '/documentos', privacidade: '/privacidade' };
   $$('a[href^="#"]').forEach(function (a) {
     var id = a.getAttribute('href').slice(1);
     if (!id || document.getElementById(id)) return;
@@ -48,19 +48,7 @@
     if (href.indexOf('wa.me/') > -1) track('whatsapp_click', placeOf(a));
     else if (href.indexOf('tel:') === 0) track('phone_click', placeOf(a));
     else if (a.getAttribute('data-track')) track(a.getAttribute('data-track'), placeOf(a));
-    else if (/\/ficha-de-atendimento$/.test(href)) track('atendimento_click', placeOf(a));
   });
-
-  // The original five-step form reports once each time its card is completed.
-  var done = $('#doneMsg');
-  if (done && window.MutationObserver) {
-    var was = false;
-    new MutationObserver(function () {
-      var on = done.classList.contains('on');
-      if (on && !was) track('generate_lead', 'formulario', 'ficha');
-      was = on;
-    }).observe(done, { attributes: true, attributeFilter: ['class'] });
-  }
 
   // Scroll reveals for photographs, and a slight depth shift of the first fold on desktop pointers.
   if (window.IntersectionObserver) {
@@ -69,6 +57,29 @@
     }, { threshold: 0.2 });
     $$('.ph-rv').forEach(function (el) { seen.observe(el); });
   } else $$('.ph-rv').forEach(function (el) { el.classList.add('in'); });
+  // Career timeline: one mark open at a time; arrow keys move between marks; the line fills up to the open mark.
+  var tl = $('#tl');
+  if (tl) {
+    var tabs = $$('.tl-tab', tl), pans = $$('.tl-pan', tl);
+    var open = function (i, focus) {
+      tabs.forEach(function (t, k) {
+        t.classList.toggle('on', k === i); t.classList.toggle('past', k < i);
+        t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1;
+      });
+      pans.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+      tl.style.setProperty('--p', tabs.length > 1 ? (i / (tabs.length - 1)).toFixed(3) : '0');
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { open(i); });
+      t.addEventListener('keydown', function (e) {
+        var to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (to < 0 || to >= tabs.length) return;
+        e.preventDefault(); open(to, true);
+      });
+    });
+    tl.classList.add('ready');
+  }
   var hero = $('#inicio'), backdrop = $('#hph');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (hero && backdrop && !calm && matchMedia('(hover:hover) and (pointer:fine) and (min-width:981px)').matches) {

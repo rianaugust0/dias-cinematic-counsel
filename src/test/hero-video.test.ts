@@ -46,6 +46,25 @@ describe('First-fold video preferences', () => {
     expect(video.muted).toBe(false);
     expect(document.getElementById('filmSound')!.getAttribute('aria-label')).toBe('Desativar som');
   });
+  it('keeps the controls out of the picture while it plays and shows them on interaction or pause', () => {
+    vi.useFakeTimers();
+    const film = document.createElement('div');
+    film.className = 'hero-film';
+    video.replaceWith(film);
+    film.append(video);
+    window.eval(script);
+    intersect([{ isIntersecting: true }]);
+    vi.advanceTimersByTime(2000);
+    expect(film.classList.contains('ui')).toBe(false);
+    film.dispatchEvent(new Event('pointermove'));
+    expect(film.classList.contains('ui')).toBe(true);
+    vi.advanceTimersByTime(4000);
+    expect(film.classList.contains('ui')).toBe(false);
+    document.getElementById('filmPlay')!.click();
+    vi.advanceTimersByTime(10000);
+    expect(film.classList.contains('ui')).toBe(true);
+    vi.useRealTimers();
+  });
   it('plays the full-quality file, and the lighter one only on a slow connection', () => {
     video.dataset['srcSmall'] = '/film-leve.mp4';
     window.eval(script);

@@ -5,9 +5,9 @@ import { OFFICE_JSON_LD, SitePage, siteHead } from "@/components/SitePage";
 export const Route = createFileRoute("/")({
   head: () =>
     siteHead({
-      title: "Dias Advocacia e Consultoria Jurídica | Orientação jurídica em Goiânia",
+      title: "Dias Advocacia | Vinícius dos Santos Dias, advogado em Goiânia",
       description:
-        "Orientação jurídica para empresas e pessoas em Direito Empresarial, Trabalhista e Criminal. Atendimento presencial em Goiânia/GO e Aracaju/SE e on-line.",
+        "Por trás de cada processo, uma história. Advocacia desde 2014 em Direito Empresarial, Trabalhista e Criminal. Atendimento presencial em Goiânia/GO e on-line.",
       path: "/",
       scripts: ["/hero-video.js"],
       jsonLd: OFFICE_JSON_LD,

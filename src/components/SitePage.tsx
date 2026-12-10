@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { startTracking, trackEvent } from "@/lib/tracking";
 import { onConsentChange } from "@/lib/consent";
 import { OPEN_COOKIE_SETTINGS } from "@/components/CookieConsent";
-import { siteHtml, type SitePageName } from "@/site/pages";
+import { siteHtml, siteShell, type SitePageName } from "@/site/pages";
 import siteCss from "@/site/site.css?url";
 
 export const SITE_URL = "https://dias-cinematic-counsel.lovable.app";
@@ -14,7 +14,7 @@ const FONT_SANS = "/__l5e/assets-v1/96fd202e-950e-4a36-a422-ff2a0d8792d7/origina
 type SiteMessage = { type?: unknown; name?: unknown; params?: unknown };
 
 /** Renders one page of the preserved site as real markup and relays its conversion events. */
-export function SitePage({ page }: { page: SitePageName }) {
+export function SitePage({ page, html }: { page: SitePageName | "artigos"; html?: string }) {
   useEffect(() => {
     startTracking();
     const stop = onConsentChange(startTracking);
@@ -35,7 +35,7 @@ export function SitePage({ page }: { page: SitePageName }) {
       className="site is-loaded"
       data-page={page}
       suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: siteHtml(page) }}
+      dangerouslySetInnerHTML={{ __html: html !== undefined ? siteShell(html) : siteHtml(page as SitePageName) }}
     />
   );
 }
@@ -47,16 +47,19 @@ type HeadOptions = {
   scripts?: string[];
   preloadImages?: { href: string; media: string }[];
   jsonLd?: Record<string, unknown>;
+  /** Keeps a page out of search results, e.g. the articles index while it has no article. */
+  noindex?: boolean;
 };
 
 /** Head of a site page: own title and description, canonical URL, site stylesheet and scripts. */
-export function siteHead({ title, description, path, scripts = [], preloadImages = [], jsonLd }: HeadOptions) {
+export function siteHead({ title, description, path, scripts = [], preloadImages = [], jsonLd, noindex = false }: HeadOptions) {
   const url = SITE_URL + path;
   return {
     meta: [
       { title },
       { name: "description", content: description },
       { name: "theme-color", content: "#1E0A12" },
+      ...(noindex ? [{ name: "robots", content: "noindex" }] : []),
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },

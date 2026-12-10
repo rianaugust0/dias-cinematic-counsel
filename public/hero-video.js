@@ -1,4 +1,4 @@
-/* First-fold film: muted autoplay while visible, visitor controls, full-quality file on every screen (lighter one only on data saver or slow connections), no autoplay with reduced motion or data saver. */
+/* First-fold film: muted autoplay while visible, visitor controls shown on interaction, full-quality file on every screen (lighter one only on data saver or slow connections), no autoplay with reduced motion or data saver. */
 (() => {
   const video = document.getElementById('heroVideo');
   if (!video) return;
@@ -58,6 +58,19 @@
     if (time) time.textContent = `${clock(video.currentTime)} / ${clock(video.duration)}`;
   });
   if (big) big.addEventListener('click', () => play.click());
+  // Controls stay out of the picture and show while the visitor moves over it, touches it or reaches it by keyboard, and whenever the film is paused.
+  if (film) {
+    let uiTimer, mouse = false;
+    const hideSoon = ms => { clearTimeout(uiTimer); uiTimer = setTimeout(() => { if (!video.paused && !film.matches(':focus-within')) film.classList.remove('ui'); }, ms); };
+    const showUi = () => { film.classList.add('ui'); hideSoon(3200); };
+    ['pointermove', 'focusin', 'keydown'].forEach(name => film.addEventListener(name, showUi));
+    film.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; showUi(); });
+    film.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideSoon(600); });
+    video.addEventListener('click', () => { if (mouse) play.click(); });
+    video.addEventListener('pause', () => { clearTimeout(uiTimer); film.classList.add('ui'); });
+    video.addEventListener('playing', () => hideSoon(1600));
+    if (video.paused) film.classList.add('ui');
+  }
   if (full) full.addEventListener('click', () => { const go = video.requestFullscreen || video.webkitEnterFullscreen; if (go) go.call(video); });
   video.addEventListener('volumechange', sync);
   video.addEventListener('error', () => { status.textContent = 'Vídeo indisponível. A imagem de capa foi mantida.'; sync(); });

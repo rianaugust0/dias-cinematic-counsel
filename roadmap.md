@@ -37,3 +37,12 @@
 - [x] Medição preparada também para Meta Ads (sem ID, sem disparo)
 - [ ] E-mail do escritório no site: aguardando o endereço
 - [ ] Publicar somente após aprovação do cliente
+
+## Evolução de conteúdo, narrativa e direção de arte (plano aprovado em 10/12)
+- [x] Primeira dobra: frase original, nome e áreas, vídeo sem moldura com controles na interação, larguras maiores
+- [x] Página inicial: áreas logo após a primeira dobra e narrativa em capítulos (escolha, trajetória, forma de trabalhar, na prática, onde atende)
+- [x] Páginas de Direito Empresarial, Trabalhista e Criminal com contexto, assuntos, informações jurídicas e dúvidas próprias
+- [x] Ficha de atendimento removida; calendário e documentos como recursos secundários
+- [x] Estrutura de artigos (vazia até haver texto aprovado)
+- [x] Rodapé em colunas
+- [ ] Aguardando do Dr. Vinícius: validação dos textos jurídicos novos, das imagens em ambiente judicial, da abrangência; Instagram e e-mail do escritório; mais fotos, se houver

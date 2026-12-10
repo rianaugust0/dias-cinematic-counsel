@@ -1,14 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { SitePage, siteHead } from "@/components/SitePage";
-
+// The intake sheet was removed: contact is direct. The old address stays reachable and leads to the contact section.
 export const Route = createFileRoute("/ficha-de-atendimento")({
-  head: () =>
-    siteHead({
-      title: "Ficha de atendimento | Dias Advocacia",
-      description:
-        "Preencha a ficha de atendimento em cinco passos e envie pelo WhatsApp do escritório.",
-      path: "/ficha-de-atendimento",
-    }),
-  component: () => <SitePage page="ficha" />,
+  beforeLoad: () => {
+    throw redirect({ to: "/", hash: "contato", statusCode: 301 });
+  },
 });
