@@ -1,4 +1,4 @@
-/* First-fold film: muted autoplay while visible, visitor controls, lighter file on phones, no autoplay with reduced motion or data saver. */
+/* First-fold film: muted autoplay while visible, visitor controls, full-quality file on every screen (lighter one only on data saver or slow connections), no autoplay with reduced motion or data saver. */
 (() => {
   const video = document.getElementById('heroVideo');
   if (!video) return;
@@ -7,13 +7,14 @@
   const status = document.getElementById('filmStatus');
   const caption = document.getElementById('filmCaption');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const small = matchMedia('(max-width: 640px)');
-  const saver = !!(navigator.connection && navigator.connection.saveData);
+  const net = navigator.connection || {};
+  const saver = !!net.saveData;
+  const slow = /(^|-)[23]g$/.test(net.effectiveType || '');
   const film = video.closest('.hero-film');
   let userPaused = false;
   let visible = true;
   let captionTimer;
-  const source = () => ((small.matches || saver) && video.dataset.srcSmall) || video.dataset.src;
+  const source = () => ((saver || slow) && video.dataset.srcSmall) || video.dataset.src;
   const start = async () => {
     if (!video.getAttribute('src')) video.src = source();
     try { await video.play(); status.textContent = ''; }

@@ -15,7 +15,7 @@ export const SITE_PAGES = [
   "privacidade",
 ] as const;
 
-const FORMS = ["rapido", "ficha"];
+const FORMS = ["ficha"];
 const PLACEMENT = /^[a-z0-9_]{1,40}$/;
 
 export type SiteEvent = { name: EventName; params: { page?: string; placement?: string; form?: string } };
@@ -38,14 +38,21 @@ export function sanitizeEvent(name: unknown, raw: unknown): SiteEvent | null {
   return { name: name as EventName, params };
 }
 
-export type TagIds = { gtmId: string | null; ga4Id: string | null; adsId: string | null };
+export type TagIds = { gtmId: string | null; ga4Id: string | null; adsId: string | null; metaPixelId: string | null };
 
 /** Accepts only real-looking account IDs; anything else counts as not configured. */
-export function validTagIds(config: { gtmId: string; ga4Id: string; adsId: string }): TagIds {
+export function validTagIds(config: { gtmId: string; ga4Id: string; adsId: string; metaPixelId: string }): TagIds {
   const real = (id: string, shape: RegExp) => (shape.test(id) && !/^[A-Z0-9]+-X+$/.test(id) ? id : null);
   return {
     gtmId: real(config.gtmId, /^GTM-[A-Z0-9]{4,}$/),
     ga4Id: real(config.ga4Id, /^G-[A-Z0-9]{6,}$/),
     adsId: real(config.adsId, /^AW-\d{6,}$/),
+    metaPixelId: real(config.metaPixelId, /^\d{10,20}$/),
   };
+}
+
+/** Meta receives one parameter-free "Contact" for a direct contact click, and never from an excluded page. */
+export function metaEventFor(name: EventName, page: string, excludedPages: readonly string[]): "Contact" | null {
+  if (excludedPages.includes(page)) return null;
+  return name === "whatsapp_click" || name === "phone_click" ? "Contact" : null;
 }

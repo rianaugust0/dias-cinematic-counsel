@@ -1,4 +1,4 @@
-/* Page links, the short contact form and conversion events of the preserved site document. */
+/* Page links, scroll reveals and conversion events of the preserved site document. */
 (function () {
   var root = document.querySelector('.site');
   var page = (root && root.getAttribute('data-page')) || 'home';
@@ -48,7 +48,7 @@
     if (href.indexOf('wa.me/') > -1) track('whatsapp_click', placeOf(a));
     else if (href.indexOf('tel:') === 0) track('phone_click', placeOf(a));
     else if (a.getAttribute('data-track')) track(a.getAttribute('data-track'), placeOf(a));
-    else if (/#solicitar$|\/ficha-de-atendimento$/.test(href)) track('atendimento_click', placeOf(a));
+    else if (/\/ficha-de-atendimento$/.test(href)) track('atendimento_click', placeOf(a));
   });
 
   // The original five-step form reports once each time its card is completed.
@@ -69,9 +69,9 @@
     }, { threshold: 0.2 });
     $$('.ph-rv').forEach(function (el) { seen.observe(el); });
   } else $$('.ph-rv').forEach(function (el) { el.classList.add('in'); });
-  var hero = $('#inicio'), backdrop = $('#hph'), portal = $('#portal');
+  var hero = $('#inicio'), backdrop = $('#hph');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (hero && backdrop && portal && !calm && matchMedia('(hover:hover) and (pointer:fine) and (min-width:981px)').matches) {
+  if (hero && backdrop && !calm && matchMedia('(hover:hover) and (pointer:fine) and (min-width:981px)').matches) {
     var frame = 0;
     hero.addEventListener('pointermove', function (e) {
       if (frame) return;
@@ -80,56 +80,7 @@
         frame = 0;
         backdrop.style.setProperty('--px', (x * -16).toFixed(1) + 'px');
         backdrop.style.setProperty('--py', (y * -10).toFixed(1) + 'px');
-        portal.style.setProperty('--qx', (x * 9).toFixed(1) + 'px');
-        portal.style.setProperty('--qy', (y * 6).toFixed(1) + 'px');
       });
     });
   }
-
-  // Short form: name, phone and subject are registered by the page; WhatsApp stays an optional second step.
-  var form = $('#qf');
-  if (!form) return;
-  var area = '';
-  var box = $('#qfArea');
-  function choose(button) {
-    $$('.opt', box).forEach(function (o) { o.setAttribute('aria-pressed', o === button ? 'true' : 'false'); });
-    area = button.getAttribute('data-v');
-  }
-  box.addEventListener('click', function (e) { var b = e.target.closest('.opt'); if (b) choose(b); });
-  var preset = { empresarial: 'Empresarial', trabalhista: 'Trabalhista', criminal: 'Criminal' }[page];
-  if (preset) choose($('.opt[data-v="' + preset + '"]', box));
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var nome = $('#qfNome').value.trim();
-    var tel = $('#qfTel').value.trim();
-    var err = $('#qfErr');
-    var problem = '';
-    if (nome.length < 2) problem = 'Informe o seu nome.';
-    else if (tel.replace(/\D/g, '').length < 10) problem = 'Informe um telefone com DDD.';
-    else if (!area) problem = 'Escolha o assunto.';
-    else if (!$('#qfLgpd').checked) problem = 'Marque a autorização de uso dos dados para continuar.';
-    err.textContent = problem;
-    if (problem) return;
-    var text = 'Olá! Vim pelo site da Dias Advocacia e gostaria de informações sobre o atendimento.\n\nNome: ' + nome + '\nTelefone: ' + tel + '\nAssunto: ' + area;
-    $('#qfAgain').href = 'https://wa.me/5562999068812?text=' + encodeURIComponent(text);
-    var send = $('#qfSend');
-    send.disabled = true;
-    send.textContent = 'Enviando…';
-    // The page registers the request; the answer comes back as one event.
-    window.addEventListener('dias-lead-result', function (result) {
-      send.disabled = false;
-      send.textContent = 'Enviar pedido de atendimento';
-      if (!result.detail || !result.detail.ok) {
-        err.textContent = 'Não foi possível registrar o pedido agora. Tente novamente ou use o WhatsApp do escritório.';
-        return;
-      }
-      $('#qfBody').hidden = true;
-      var ok = $('#qfDone');
-      ok.hidden = false;
-      ok.focus();
-      track('generate_lead', 'solicitar', 'rapido');
-    }, { once: true });
-    window.dispatchEvent(new CustomEvent('dias-lead', { detail: { nome: nome, telefone: tel, assunto: area, pagina: page, consentimento: true, site: $('#qfSite').value } }));
-  });
 })();

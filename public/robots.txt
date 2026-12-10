@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /painel
 
 Sitemap: https://dias-cinematic-counsel.lovable.app/sitemap.xml

@@ -46,4 +46,16 @@ describe('First-fold video preferences', () => {
     expect(video.muted).toBe(false);
     expect(document.getElementById('filmSound')!.getAttribute('aria-label')).toBe('Desativar som');
   });
+  it('plays the full-quality file, and the lighter one only on a slow connection', () => {
+    video.dataset['srcSmall'] = '/film-leve.mp4';
+    window.eval(script);
+    intersect([{ isIntersecting: true }]);
+    expect(video.getAttribute('src')).toBe('/film.mp4');
+    video.removeAttribute('src');
+    vi.stubGlobal('navigator', { connection: { effectiveType: '3g' } });
+    window.eval(script);
+    intersect([{ isIntersecting: true }]);
+    expect(video.getAttribute('src')).toBe('/film-leve.mp4');
+    vi.unstubAllGlobals();
+  });
 });

@@ -17,7 +17,6 @@ import { Route as DireitoEmpresarialRouteImport } from './routes/direito-empresa
 import { Route as DireitoTrabalhistaRouteImport } from './routes/direito-trabalhista'
 import { Route as DocumentosRouteImport } from './routes/documentos'
 import { Route as FichaDeAtendimentoRouteImport } from './routes/ficha-de-atendimento'
-import { Route as PainelRouteImport } from './routes/painel'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
 
@@ -61,11 +60,6 @@ const FichaDeAtendimentoRoute = FichaDeAtendimentoRouteImport.update({
   path: '/ficha-de-atendimento',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PainelRoute = PainelRouteImport.update({
-  id: '/painel',
-  path: '/painel',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
@@ -86,7 +80,6 @@ export interface FileRoutesByFullPath {
   '/direito-trabalhista': typeof DireitoTrabalhistaRoute
   '/documentos': typeof DocumentosRoute
   '/ficha-de-atendimento': typeof FichaDeAtendimentoRoute
-  '/painel': typeof PainelRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
 }
@@ -99,7 +92,6 @@ export interface FileRoutesByTo {
   '/direito-trabalhista': typeof DireitoTrabalhistaRoute
   '/documentos': typeof DocumentosRoute
   '/ficha-de-atendimento': typeof FichaDeAtendimentoRoute
-  '/painel': typeof PainelRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
 }
@@ -113,7 +105,6 @@ export interface FileRoutesById {
   '/direito-trabalhista': typeof DireitoTrabalhistaRoute
   '/documentos': typeof DocumentosRoute
   '/ficha-de-atendimento': typeof FichaDeAtendimentoRoute
-  '/painel': typeof PainelRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
 }
@@ -128,7 +119,6 @@ export interface FileRouteTypes {
     | '/direito-trabalhista'
     | '/documentos'
     | '/ficha-de-atendimento'
-    | '/painel'
     | '/privacidade'
     | '/sobre'
   fileRoutesByTo: FileRoutesByTo
@@ -141,7 +131,6 @@ export interface FileRouteTypes {
     | '/direito-trabalhista'
     | '/documentos'
     | '/ficha-de-atendimento'
-    | '/painel'
     | '/privacidade'
     | '/sobre'
   id:
@@ -154,7 +143,6 @@ export interface FileRouteTypes {
     | '/direito-trabalhista'
     | '/documentos'
     | '/ficha-de-atendimento'
-    | '/painel'
     | '/privacidade'
     | '/sobre'
   fileRoutesById: FileRoutesById
@@ -168,7 +156,6 @@ export interface RootRouteChildren {
   DireitoTrabalhistaRoute: typeof DireitoTrabalhistaRoute
   DocumentosRoute: typeof DocumentosRoute
   FichaDeAtendimentoRoute: typeof FichaDeAtendimentoRoute
-  PainelRoute: typeof PainelRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
 }
@@ -231,13 +218,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FichaDeAtendimentoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/painel': {
-      id: '/painel'
-      path: '/painel'
-      fullPath: '/painel'
-      preLoaderRoute: typeof PainelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacidade': {
       id: '/privacidade'
       path: '/privacidade'
@@ -264,7 +244,6 @@ const rootRouteChildren: RootRouteChildren = {
   DireitoTrabalhistaRoute: DireitoTrabalhistaRoute,
   DocumentosRoute: DocumentosRoute,
   FichaDeAtendimentoRoute: FichaDeAtendimentoRoute,
-  PainelRoute: PainelRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
 }

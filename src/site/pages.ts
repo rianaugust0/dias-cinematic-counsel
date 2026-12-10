@@ -27,7 +27,6 @@ import duvidas from "./parts/duvidas.html?raw";
 import duvidasEmpresarial from "./parts/duvidas-empresarial.html?raw";
 import duvidasTrabalhista from "./parts/duvidas-trabalhista.html?raw";
 import duvidasCriminal from "./parts/duvidas-criminal.html?raw";
-import solicitar from "./parts/solicitar.html?raw";
 import formulario from "./parts/formulario.html?raw";
 import privacidade from "./parts/privacidade.html?raw";
 import contato from "./parts/contato.html?raw";
@@ -48,12 +47,12 @@ export type SitePageName =
   | "privacidade";
 
 const MAIN: Record<SitePageName, string[]> = {
-  home: [inicio, situacoes, advogado, como, duvidas, solicitar, contato],
+  home: [inicio, situacoes, advogado, como, duvidas, contato],
   sobre: [barSobre, sobre, manifesto, contato],
   atuacao: [barAtuacao, atuacao, contato],
-  empresarial: [lpEmpresarial, situacoesEmpresarial, advogado, como, duvidasEmpresarial, solicitar, contato],
-  trabalhista: [lpTrabalhista, situacoesTrabalhista, advogado, como, duvidasTrabalhista, solicitar, contato],
-  criminal: [lpCriminal, situacoesCriminal, advogado, como, duvidasCriminal, solicitar, contato],
+  empresarial: [lpEmpresarial, situacoesEmpresarial, advogado, como, duvidasEmpresarial, contato],
+  trabalhista: [lpTrabalhista, situacoesTrabalhista, advogado, como, duvidasTrabalhista, contato],
+  criminal: [lpCriminal, situacoesCriminal, advogado, como, duvidasCriminal, contato],
   calendario: [barCalendario, dias, contato],
   documentos: [barDocumentos, pasta, contato],
   ficha: [barFicha, formulario, contato],

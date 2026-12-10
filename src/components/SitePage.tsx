@@ -1,12 +1,9 @@
 import { useEffect } from "react";
-import { useServerFn } from "@tanstack/react-start";
 
 import { startTracking, trackEvent } from "@/lib/tracking";
 import { onConsentChange } from "@/lib/consent";
 import { OPEN_COOKIE_SETTINGS } from "@/components/CookieConsent";
 import { siteHtml, type SitePageName } from "@/site/pages";
-import { registrarSolicitacao } from "@/lib/solicitacoes.functions";
-import { solicitacaoSchema } from "@/lib/solicitacoes";
 import siteCss from "@/site/site.css?url";
 
 export const SITE_URL = "https://dias-cinematic-counsel.lovable.app";
@@ -18,24 +15,6 @@ type SiteMessage = { type?: unknown; name?: unknown; params?: unknown };
 
 /** Renders one page of the preserved site as real markup and relays its conversion events. */
 export function SitePage({ page }: { page: SitePageName }) {
-  const registrar = useServerFn(registrarSolicitacao);
-  useEffect(() => {
-    // The short form hands the request over; only "ok" or not goes back to it.
-    const onLead = (event: Event) => {
-      const parsed = solicitacaoSchema.safeParse((event as CustomEvent<unknown>).detail);
-      const answer = (ok: boolean) => window.dispatchEvent(new CustomEvent("dias-lead-result", { detail: { ok } }));
-      if (!parsed.success) {
-        answer(false);
-        return;
-      }
-      registrar({ data: parsed.data }).then(
-        (result) => answer(result.ok),
-        () => answer(false),
-      );
-    };
-    window.addEventListener("dias-lead", onLead);
-    return () => window.removeEventListener("dias-lead", onLead);
-  }, [registrar]);
   useEffect(() => {
     startTracking();
     const stop = onConsentChange(startTracking);

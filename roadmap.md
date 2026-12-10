@@ -27,8 +27,13 @@
 - [x] Vídeo no portal arquitetônico, versão leve, celular (o vídeo não tem falas: descrição em texto no lugar de legendas)
 - [x] Animações discretas e transições entre páginas
 - [x] Página inicial menos densa; fotos reais nas áreas
-- [x] Registro dos pedidos + painel protegido em /painel
 - [x] Aviso de cookies discreto
 - [x] Nova auditoria e relatório final
-- [ ] Aguardando do cliente: e-mail que terá acesso ao painel; aprovação jurídica do Dr. Vinícius; códigos Google
-- [ ] Aviso por e-mail a cada pedido: depende de um domínio próprio de e-mail verificado
+- [ ] Aguardando do cliente: aprovação jurídica do Dr. Vinícius; códigos Google e Meta
+
+## Ajustes de 10/12
+- [x] Vídeo inteiro em 9:16, sem corte, com moldura adaptada ao vídeo
+- [x] Painel, registro de pedidos e formulário curto removidos; contato direto por WhatsApp e telefone
+- [x] Medição preparada também para Meta Ads (sem ID, sem disparo)
+- [ ] E-mail do escritório no site: aguardando o endereço
+- [ ] Publicar somente após aprovação do cliente

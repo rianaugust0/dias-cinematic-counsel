@@ -128,7 +128,7 @@ export function CookieConsent({ children }: { children: ReactNode }) {
                 {(
                   [
                     ["analytics", "Medição de visitas, fornecida por Lovable e Google", "Mede cliques e outras ações para melhorar o site."],
-                    ["advertising", "Publicidade, fornecida pelo Google", "Mede o resultado dos anúncios do escritório."],
+                    ["advertising", "Publicidade, fornecida por Google e Meta", "Mede o resultado dos anúncios do escritório."],
                   ] as const
                 ).map(([key, label, text]) => (
                   <label key={key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-border py-3">

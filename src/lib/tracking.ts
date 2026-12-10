@@ -1,15 +1,22 @@
 import { canTrack } from "@/lib/consent";
 import { TRACKING_CONFIG } from "@/lib/tracking-config";
-import { sanitizeEvent, validTagIds, type EventName } from "@/lib/tracking-events";
+import { metaEventFor, sanitizeEvent, validTagIds, type EventName } from "@/lib/tracking-events";
 
 type Gtag = (...args: unknown[]) => void;
-type TagWindow = Window & { dataLayer?: unknown[]; gtag?: Gtag };
+type Fbq = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  push: Fbq;
+  loaded: boolean;
+  version: string;
+};
+type TagWindow = Window & { dataLayer?: unknown[]; gtag?: Gtag; fbq?: Fbq; _fbq?: Fbq };
 
 const ids = validTagIds(TRACKING_CONFIG);
-const loaded = { gtm: false, gtagScript: false, ga4: false, ads: false };
+const loaded = { gtm: false, gtagScript: false, ga4: false, ads: false, meta: false };
 
 export function trackingConfigured(): boolean {
-  return Boolean(ids.gtmId ?? ids.ga4Id ?? ids.adsId);
+  return Boolean(ids.gtmId ?? ids.ga4Id ?? ids.adsId ?? ids.metaPixelId);
 }
 
 function inject(src: string) {
@@ -23,10 +30,44 @@ function gtag(...args: unknown[]) {
   (window as TagWindow).gtag?.(...args);
 }
 
+function currentPage(): string {
+  return document.querySelector(".site")?.getAttribute("data-page") ?? "";
+}
+
+/** Meta Pixel: only with a real ID, the advertising permission and outside the excluded pages. */
+function ensureMeta(advertising: boolean): boolean {
+  if (!ids.metaPixelId || (TRACKING_CONFIG.metaExcludedPages as readonly string[]).includes(currentPage())) return false;
+  const w = window as TagWindow;
+  if (!advertising) {
+    if (loaded.meta) w.fbq?.("consent", "revoke");
+    return false;
+  }
+  if (loaded.meta) {
+    w.fbq?.("consent", "grant");
+    return true;
+  }
+  loaded.meta = true;
+  const fbq = function (...args: unknown[]) {
+    if (fbq.callMethod) fbq.callMethod(...args);
+    else fbq.queue.push(args);
+  } as Fbq;
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = "2.0";
+  fbq.queue = [];
+  w.fbq = fbq;
+  w._fbq = fbq;
+  inject("https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", ids.metaPixelId, {}, { agent: "lovable" });
+  fbq("track", "PageView");
+  return true;
+}
+
 /** Loads only the tags whose account ID is set and whose purpose the visitor accepted. */
 async function ensureTags(): Promise<{ analytics: boolean; advertising: boolean }> {
   const [analytics, advertising] = await Promise.all([canTrack("analytics"), canTrack("advertising")]);
   const w = window as TagWindow;
+  ensureMeta(advertising);
   w.dataLayer = w.dataLayer ?? [];
   if (ids.gtmId) {
     // The container can hold analytics and advertising tags, so it needs both answers.
@@ -63,6 +104,8 @@ export async function trackEvent(name: unknown, raw: unknown): Promise<void> {
   const event = sanitizeEvent(name, raw);
   if (!event || !trackingConfigured()) return;
   const { analytics, advertising } = await ensureTags();
+  const metaEvent = metaEventFor(event.name, currentPage(), TRACKING_CONFIG.metaExcludedPages);
+  if (metaEvent && ensureMeta(advertising)) (window as TagWindow).fbq?.("track", metaEvent);
   if (ids.gtmId) {
     if (loaded.gtm && analytics && advertising) (window as TagWindow).dataLayer?.push({ event: event.name, ...event.params });
     return;
