@@ -1778,7 +1778,7 @@ details .ans p { margin: 0px 0px 10px; }
 .hero-scroll svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.4; }
 .hero-note { position:absolute; right:var(--pad); bottom:30px; margin:0; font:400 10px/1 var(--mono); letter-spacing:.2em; text-transform:uppercase; color:var(--mute-d); opacity:.75; }
 .sr { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.portal { --jamb:10px; --film-h:min(66svh,640px); position:relative; z-index:2; justify-self:center; width:calc(var(--film-h) * 9 / 16 + var(--jamb) * 2); max-width:100%; padding:var(--jamb) var(--jamb) 0; }
+.portal { --jamb:10px; --film-h:min(66svh,640px); position:relative; z-index:2; justify-self:center; width:calc(var(--film-fit, var(--film-h)) * 9 / 16 + var(--jamb) * 2); max-width:100%; padding:var(--jamb) var(--jamb) 0; }
 /* The film's own colours spill onto the scene behind the doorway, so both share one light. */
 .portal::before { content:""; position:absolute; inset:-9% -34% -4%; z-index:-1; background:url("/__l5e/assets-v1/d130e61c-5954-46e7-a66f-e9a5d7aa4e2a/vinicius-capa-nitida.webp") center/cover no-repeat; filter:blur(64px) saturate(1.15); opacity:.42; pointer-events:none; }
 .portal-reflect { position:absolute; left:var(--jamb); right:var(--jamb); top:100%; height:96px; background:url("/__l5e/assets-v1/d130e61c-5954-46e7-a66f-e9a5d7aa4e2a/vinicius-capa-nitida.webp") center bottom/cover no-repeat; transform:scaleY(-1); opacity:.18; filter:blur(5px); mask-image:linear-gradient(0deg,#000,rgba(0,0,0,0) 90%); pointer-events:none; }
@@ -1788,6 +1788,9 @@ details .ans p { margin: 0px 0px 10px; }
 .hero-film video,.hero-film-poster { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 .hero-film video { opacity:0; transition:opacity .6s ease; }
 .hero-film video.ready { opacity:1; }
+/* Whole-pixel film size and no poster behind the playing film: otherwise a hairline of the poster shows beside the picture. */
+@supports (width:round(down,1px,1px)) { .portal { --film-fit:round(down,var(--film-h),16px); } }
+.hero-film:has(video.ready) .hero-film-poster { visibility:hidden; transition:visibility 0s .6s; }
 .hero-film video::cue { background:transparent; color:transparent; }
 .film-caption { position:absolute; left:14px; right:14px; bottom:14px; z-index:3; margin:0; text-align:center; font:400 12px/1.4 var(--sans); color:var(--paper); text-shadow:0 1px 6px rgba(0,0,0,.9); opacity:0; transition:opacity .4s; pointer-events:none; }
 .film-caption.on { opacity:1; }
