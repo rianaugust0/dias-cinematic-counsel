@@ -71,6 +71,18 @@
     video.addEventListener('playing', () => hideSoon(1600));
     if (video.paused) film.classList.add('ui');
   }
+  // The film's colours wash over the shelves around it: a tiny copy of the picture, repainted a few times a second and blurred by CSS.
+  const amb = document.getElementById('heroAmb');
+  const ink = amb && amb.getContext ? amb.getContext('2d') : null;
+  if (ink) {
+    let ambTimer;
+    const paint = from => { try { ink.drawImage(from, 0, 0, amb.width, amb.height); amb.classList.add('on'); } catch { /* picture not decoded yet */ } };
+    const poster = film && film.querySelector('.hero-film-poster');
+    if (poster && poster.complete && poster.naturalWidth) paint(poster);
+    else if (poster) poster.addEventListener('load', () => paint(poster), {once: true});
+    video.addEventListener('playing', () => { clearInterval(ambTimer); ambTimer = setInterval(() => paint(video), 180); });
+    video.addEventListener('pause', () => clearInterval(ambTimer));
+  }
   if (full) full.addEventListener('click', () => { const go = video.requestFullscreen || video.webkitEnterFullscreen; if (go) go.call(video); });
   video.addEventListener('volumechange', sync);
   video.addEventListener('error', () => { status.textContent = 'Vídeo indisponível. A imagem de capa foi mantida.'; sync(); });

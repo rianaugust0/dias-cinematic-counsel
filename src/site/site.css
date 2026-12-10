@@ -2352,4 +2352,57 @@ body { font-size:17px; }
 .lb p { margin:0; max-width:60ch; text-align:center; font-size:1rem; color:#E2D4D8; }
 .lb button { position:absolute; top:14px; right:14px; width:48px; height:48px; display:grid; place-items:center; border:1px solid var(--line-d); font-size:1.5rem; line-height:1; color:var(--paper); }
 .lb button:hover, .lb button:focus-visible { background:var(--paper); color:var(--ink); outline:0; }
+
+/* ===== First fold in five depth layers: library, film (with its light on the shelves), soft masks, desk and books in front, text ===== */
+.hero { --art-h:95%; --art-b:-12%; --art-r:6svh; --film-r:6svh; --fh:min(100svh,1080px); }
+.hero .wrap { z-index:auto; }
+.hero-copy, .hero-note, .hero-scroll { z-index:4; }
+.portal { z-index:2; }
+.portal::before { display:none; }
+.hero-fg { display:none; }
+.hero-amb { position:absolute; z-index:-1; left:-95%; top:-4%; width:245%; height:108%; filter:blur(56px) saturate(.7); opacity:0; transition:opacity 1.4s ease; pointer-events:none; mask-image:radial-gradient(ellipse 50% 50% at 54% 48%,#000 18%,rgba(0,0,0,0) 100%); }
+.hero-amb.on { opacity:.34; }
+/* No straight edge survives: both axes fade and the corners dissolve; the middle, where the face is, stays untouched. */
+.hero-film-scene { mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.25) 7%,rgba(0,0,0,.75) 16%,#000 25%,#000 79%,rgba(0,0,0,.3) 93%,rgba(0,0,0,0) 100%),linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.2) 5%,rgba(0,0,0,.7) 10%,#000 16%,#000 76%,rgba(0,0,0,.4) 90%,rgba(0,0,0,0) 100%),radial-gradient(ellipse 68% 62% at 50% 46%,#000 56%,rgba(0,0,0,0) 100%); mask-composite:intersect; }
+/* Colour harmony: towards its edges the picture takes the wine hue and the darkness of the library; the centre keeps the recording's own colours. */
+.hero-film-scene::before, .hero-film-scene::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; }
+.hero-film-scene::before { background:linear-gradient(180deg,rgba(122,31,61,.9) 0,rgba(122,31,61,0) 15%),radial-gradient(ellipse 52% 52% at 50% 36%,rgba(122,31,61,0) 50%,rgba(122,31,61,.9) 100%); mix-blend-mode:color; }
+.hero-film-scene::after { background:radial-gradient(ellipse 58% 58% at 50% 38%,rgba(30,10,18,0) 46%,rgba(30,10,18,.78) 100%); mix-blend-mode:multiply; }
+.film-ui { left:20%; right:20%; bottom:21%; }
+@media(min-width:641px) {
+  .hero { align-items:center; padding-top:96px; }
+  .hero .wrap { position:static; }
+  .hero .hph { background:var(--ink); }
+  /* The library is drawn from the bottom right corner at a size tied to the fold's height, so the film always stands in the same place in it. */
+  .hero .hph::before, .hero-fg::before { content:""; position:absolute; right:var(--art-r); bottom:var(--art-b); height:var(--art-h); aspect-ratio:16/9; background:url("/__l5e/assets-v1/b94f3027-c04f-4169-9285-8061959742e1/cena-biblioteca-wide.webp") 0 0/100% 100% no-repeat; }
+  .hero .hph::before { mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 22%),linear-gradient(180deg,rgba(0,0,0,0) 0,#000 34%); mask-composite:intersect; }
+  /* Foreground: the same library picture, cut to the desk, the books and the lamp, drawn again over the film. */
+  .hero-fg { display:block; position:absolute; inset:-2.5%; z-index:3; overflow:hidden; pointer-events:none; transform:translate3d(var(--px,0px),var(--py,0px),0); }
+  .hero-fg::before { mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1792 1008' preserveAspectRatio='none'%3E%3Cfilter id='s' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3Cg filter='url(%23s)'%3E%3Cpath d='M640 1008V862l60-28 200-22 185-15 215-5 492-2v218z'/%3E%3Cpath d='M1297 698l425 8v106l-425-6z'/%3E%3Cellipse cx='975' cy='806' rx='100' ry='30'/%3E%3Cpath d='M946 500h58v310h-58z'/%3E%3Cellipse cx='1062' cy='462' rx='200' ry='80'/%3E%3C/g%3E%3C/svg%3E"); mask-size:100% 100%; mask-repeat:no-repeat; }
+  .hero-fg::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,var(--ink) 2%,rgba(30,10,18,0) 15%); }
+  .hero-grid { grid-template-columns:minmax(0,1fr); gap:0; padding-bottom:64px; }
+  .hero-copy { position:relative; max-width:calc(100vw - var(--fh) * 9 / 16 * .86 - var(--film-r) - var(--pad) - max((100vw - var(--max)) / 2, 0px)); }
+  /* Wherever the lamp or the shelves pass behind the words, a soft shadow keeps them readable. */
+  .hero-copy::before { content:""; position:absolute; inset:-12% -7% -12% -50%; z-index:-1; pointer-events:none; background:radial-gradient(ellipse closest-side at 50% 50%,rgba(30,10,18,.7) 62%,rgba(30,10,18,0) 100%); }
+  .hero-areas { max-width:600px; }
+  .portal { position:absolute; right:var(--film-r); bottom:0; --film-h:var(--fh); --jamb:0px; margin:0; max-width:none; }
+  .hero-note { right:auto; left:calc(max((100% - var(--max)) / 2, 0px) + var(--pad)); bottom:22px; }
+  .hero-scroll { display:none; }
+}
+/* Upright and squarish screens have no room for the lamp between the words and the film: it sinks into the dark and only the desk and books stay in front. */
+@media(min-width:641px) and (max-aspect-ratio:3/2) {
+  .hero .hph::before { mask-image:linear-gradient(90deg,rgba(0,0,0,0) 67%,#000 82%),linear-gradient(180deg,rgba(0,0,0,0) 0,#000 34%); }
+  .hero-fg::before { mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1792 1008' preserveAspectRatio='none'%3E%3Cfilter id='s' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3Cg filter='url(%23s)'%3E%3Cpath d='M640 1008V862l60-28 200-22 185-15 215-5 492-2v218z'/%3E%3Cpath d='M1297 698l425 8v106l-425-6z'/%3E%3C/g%3E%3C/svg%3E"); }
+}
+@media(min-width:641px) and (max-width:980px) {
+  .hero { --film-r:0px; --art-b:-18%; --art-r:0px; --fh:min(70svh,780px); }
+  .hero h1 { font-size:clamp(2.1rem,5vw,3.2rem); }
+}
+@media(max-width:640px) {
+  .hero h1, .hero .eyebrow, .hero-name, .hero .lead, .hero-areas, .hero-ctas { position:relative; z-index:4; }
+  .hero { --fh:min(76svh,177.7vw); }
+  .portal { --film-h:var(--fh); max-width:none; justify-self:center; margin:-44px 0 -52px; }
+  .hero-amb { left:-20%; width:140%; }
+}
+@media(prefers-reduced-motion:reduce) { .hero-amb { transition:none; } .hero-fg { transform:none; } }
 }

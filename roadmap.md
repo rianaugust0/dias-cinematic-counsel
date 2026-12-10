@@ -53,3 +53,4 @@
 - [x] Vídeo da primeira dobra do piso ao teto, sem moldura, com as bordas fundidas ao cenário
 - [x] Textos maiores, títulos menores e menos espaço vazio
 - [ ] Aguardando do Dr. Vinícius: validação das situações listadas por área e dos demais textos jurídicos; Instagram e e-mail
+- [x] Primeira dobra em camadas: biblioteca, luz do vídeo nas estantes, vídeo com bordas fundidas em vinho, mesa/livros/abajur à frente, textos

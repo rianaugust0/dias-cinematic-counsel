@@ -122,8 +122,8 @@
       var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
       frame = requestAnimationFrame(function () {
         frame = 0;
-        backdrop.style.setProperty('--px', (x * -16).toFixed(1) + 'px');
-        backdrop.style.setProperty('--py', (y * -10).toFixed(1) + 'px');
+        hero.style.setProperty('--px', (x * -16).toFixed(1) + 'px');
+        hero.style.setProperty('--py', (y * -10).toFixed(1) + 'px');
       });
     });
   }
