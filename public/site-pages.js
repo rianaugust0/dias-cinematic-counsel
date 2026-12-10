@@ -80,6 +80,39 @@
     });
     tl.classList.add('ready');
   }
+  // Reading progress: a hairline across the top of the page.
+  var bar = document.createElement('i');
+  bar.className = 'rd-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+  var rdFrame = 0;
+  var rd = function () {
+    rdFrame = 0;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--rd', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : '0');
+  };
+  addEventListener('scroll', function () { if (!rdFrame) rdFrame = requestAnimationFrame(rd); }, { passive: true });
+  rd();
+  // Gallery photos open large in a dialog; Esc, the button or a click outside the photo closes it.
+  var shots = $$('.pr-f img');
+  if (shots.length && typeof HTMLDialogElement !== 'undefined') {
+    var lb = document.createElement('dialog');
+    lb.className = 'lb'; lb.setAttribute('aria-label', 'Fotografia ampliada');
+    lb.innerHTML = '<img alt=""><p></p><button type="button" aria-label="Fechar fotografia">×</button>';
+    document.body.appendChild(lb);
+    var lbImg = $('img', lb), lbCap = $('p', lb), from = null;
+    lb.addEventListener('click', function (e) { if (e.target !== lbImg) lb.close(); });
+    lb.addEventListener('close', function () { if (from) from.focus(); });
+    shots.forEach(function (img) {
+      img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', 'Ampliar fotografia: ' + img.alt);
+      var show = function () {
+        var cap = $('figcaption', img.parentNode);
+        from = img; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+        lbCap.textContent = cap ? cap.textContent.replace(/^\d+/, '') : '';
+        lb.showModal();
+      };
+      img.addEventListener('click', show);
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+    });
+  }
   var hero = $('#inicio'), backdrop = $('#hph');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (hero && backdrop && !calm && matchMedia('(hover:hover) and (pointer:fine) and (min-width:981px)').matches) {

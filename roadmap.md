@@ -46,3 +46,10 @@
 - [x] Estrutura de artigos (vazia até haver texto aprovado)
 - [x] Rodapé em colunas
 - [ ] Aguardando do Dr. Vinícius: validação dos textos jurídicos novos, das imagens em ambiente judicial, da abrangência; Instagram e e-mail do escritório; mais fotos, se houver
+
+## Foco no problema do visitante (10/12)
+- [x] Página inicial reorganizada: situações por área, como funciona, o advogado em credenciais, galeria ampliável, onde atende, dúvidas, contato
+- [x] Biografia, linha do tempo e forma de trabalhar movidas para "O advogado"
+- [x] Vídeo da primeira dobra do piso ao teto, sem moldura, com as bordas fundidas ao cenário
+- [x] Textos maiores, títulos menores e menos espaço vazio
+- [ ] Aguardando do Dr. Vinícius: validação das situações listadas por área e dos demais textos jurídicos; Instagram e e-mail

@@ -13,7 +13,7 @@ import barCalendario from "./parts/bar-calendario.html?raw";
 import barDocumentos from "./parts/bar-documentos.html?raw";
 import barPrivacidade from "./parts/bar-privacidade.html?raw";
 import areasHome from "./parts/areas-home.html?raw";
-import escolha from "./parts/escolha.html?raw";
+import advogadoHome from "./parts/advogado-home.html?raw";
 import trajetoria from "./parts/trajetoria.html?raw";
 import metodo from "./parts/metodo.html?raw";
 import pratica from "./parts/pratica.html?raw";
@@ -56,9 +56,10 @@ export type SitePageName =
   | "privacidade";
 
 const MAIN: Record<SitePageName, string[]> = {
-  // Areas come right after the first fold for ad visitors; the lawyer's story follows in chapters.
-  home: [inicio, areasHome, escolha, trajetoria, metodo, manifesto, pratica, onde, duvidas, contato],
-  sobre: [barSobre, sobre, manifesto, contato],
+  // Ad visitors arrive with a problem: situations by area first, then how it works, who the lawyer is and contact.
+  home: [inicio, areasHome, como, advogadoHome, pratica, onde, duvidas, contato].map((part) => part.replace(/ nx" data-n="\d+"/g, '"')),
+  // The full story (timeline, way of working, commitment) lives only on the lawyer's page.
+  sobre: [barSobre, sobre, trajetoria, metodo, manifesto, contato],
   atuacao: [barAtuacao, atuacao, contato],
   empresarial: [lpEmpresarial, ctxEmpresarial, situacoesEmpresarial, infoEmpresarial, como, advogado, duvidasEmpresarial, contato],
   trabalhista: [lpTrabalhista, ctxTrabalhista, situacoesTrabalhista, infoTrabalhista, como, advogado, duvidasTrabalhista, contato],
