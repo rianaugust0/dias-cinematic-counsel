@@ -54,3 +54,8 @@
 - [x] Textos maiores, títulos menores e menos espaço vazio
 - [ ] Aguardando do Dr. Vinícius: validação das situações listadas por área e dos demais textos jurídicos; Instagram e e-mail
 - [x] Primeira dobra em camadas: biblioteca, luz do vídeo nas estantes, vídeo com bordas fundidas em vinho, mesa/livros/abajur à frente, textos
+
+## Ajustes de fotos e textos (11/12)
+- [x] Substituir as três fotos ao lado dos títulos das áreas na página inicial.
+- [x] Aplicar Contato profissional, NR-1, Audiência de Custodia e descrição ampliada dos pedidos de liberdade.
+- [x] Conferir as imagens e os textos na prévia em computador e celular; testes aprovados.
