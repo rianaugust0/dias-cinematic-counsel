@@ -18,12 +18,13 @@
  */
 export const TRACKING_CONFIG = {
   gtmId: "",
-  ga4Id: "",
-  adsId: "",
+  ga4Id: "G-RFBVKWHJW9",
+  adsId: "AW-18629972310",
   metaPixelId: "",
   metaExcludedPages: ["criminal"],
   adsConversionLabels: {
-    whatsapp_click: "",
+    whatsapp_click: "wOciCL2tvsodENaiu7NF",
+    phone_click: "pPxaCMCtvsodENaiu7NF",
     generate_lead: "",
     atendimento_click: "",
   },

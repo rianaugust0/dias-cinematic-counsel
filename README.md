@@ -48,7 +48,7 @@ site e esse
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://dias-cinematic-counsel.lovable.app
+**Live app**: https://diasjuridico.com.br
 
 ## Build with Lovable
 

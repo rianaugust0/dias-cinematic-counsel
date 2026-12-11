@@ -25,8 +25,11 @@ describe("Conversion events", () => {
 });
 
 describe("Google account IDs", () => {
-  it("ships with no account configured, so no tag loads", () => {
-    expect(validTagIds(TRACKING_CONFIG)).toEqual({ gtmId: null, ga4Id: null, adsId: null, metaPixelId: null });
+  it("loads no tag when account IDs are empty", () => {
+    expect(validTagIds({ gtmId: "", ga4Id: "", adsId: "", metaPixelId: "" })).toEqual({ gtmId: null, ga4Id: null, adsId: null, metaPixelId: null });
+  });
+  it("recognizes the configured GA4 and Google Ads IDs", () => {
+    expect(validTagIds(TRACKING_CONFIG)).toEqual({ gtmId: null, ga4Id: "G-RFBVKWHJW9", adsId: "AW-18629972310", metaPixelId: null });
   });
   it("treats placeholder codes as not configured", () => {
     expect(validTagIds({ gtmId: "GTM-XXXX", ga4Id: "G-", adsId: "AW-XXXXXXXXX", metaPixelId: "000" })).toEqual({ gtmId: null, ga4Id: null, adsId: null, metaPixelId: null });

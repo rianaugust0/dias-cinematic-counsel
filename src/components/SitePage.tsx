@@ -6,7 +6,7 @@ import { OPEN_COOKIE_SETTINGS } from "@/components/CookieConsent";
 import { siteHtml, siteShell, type SitePageName } from "@/site/pages";
 import siteCss from "@/site/site.css?url";
 
-export const SITE_URL = "https://dias-cinematic-counsel.lovable.app";
+export const SITE_URL = "https://diasjuridico.com.br";
 const FONT_SERIF = "/__l5e/assets-v1/aff62812-e825-4682-95b8-fafc61d73c62/original-fraunces-latin-300-normal.woff2";
 const SHARE_IMAGE = "/__l5e/assets-v1/2ab35897-d966-401d-9fc0-1c073945b699/original-og.jpg";
 const FONT_SANS = "/__l5e/assets-v1/96fd202e-950e-4a36-a422-ff2a0d8792d7/original-urbanist-latin-400-normal.woff2";
