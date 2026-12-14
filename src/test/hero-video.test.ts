@@ -17,10 +17,23 @@ beforeEach(() => {
   vi.spyOn(video, 'pause').mockImplementation(() => { paused = true; video.dispatchEvent(new Event('pause')); });
 });
 describe('First-fold video preferences', () => {
-  it('plays muted when visible', () => {
+  it('attempts autoplay with sound first and falls back to muted when browser blocks unmuted autoplay', async () => {
+    vi.spyOn(video, 'play').mockImplementation(async () => {
+      if (!video.muted) throw new Error('NotAllowedError');
+      paused = false;
+      video.dispatchEvent(new Event('playing'));
+    });
     window.eval(script);
     intersect([{ isIntersecting: true }]);
+    await Promise.resolve();
+    await Promise.resolve();
     expect(video.muted).toBe(true);
+    expect(video.paused).toBe(false);
+  });
+  it('plays with sound right away when browser allows it', () => {
+    window.eval(script);
+    intersect([{ isIntersecting: true }]);
+    expect(video.muted).toBe(false);
     expect(video.play).toHaveBeenCalledOnce();
   });
   it('does not fetch or autoplay when reduced motion is requested', () => {
@@ -39,12 +52,15 @@ describe('First-fold video preferences', () => {
     expect(video.play).toHaveBeenCalledOnce();
     expect(video.paused).toBe(true);
   });
-  it('turns sound on only after the visitor activates it', () => {
+  it('toggles sound cleanly when the visitor clicks the sound button', () => {
     window.eval(script);
     expect(video.muted).toBe(true);
     document.getElementById('filmSound')!.click();
     expect(video.muted).toBe(false);
     expect(document.getElementById('filmSound')!.getAttribute('aria-label')).toBe('Desativar som');
+    document.getElementById('filmSound')!.click();
+    expect(video.muted).toBe(true);
+    expect(document.getElementById('filmSound')!.getAttribute('aria-label')).toBe('Ativar som');
   });
   it('keeps the controls out of the picture while it plays and shows them on interaction or pause', () => {
     vi.useFakeTimers();
@@ -65,12 +81,18 @@ describe('First-fold video preferences', () => {
     expect(film.classList.contains('ui')).toBe(true);
     vi.useRealTimers();
   });
-  it('plays the full-quality file, and the lighter one only on a slow connection', () => {
+  it('plays the full-quality file on desktop, and the lighter one on mobile or a slow connection', () => {
     video.dataset['srcSmall'] = '/film-leve.mp4';
     window.eval(script);
     intersect([{ isIntersecting: true }]);
     expect(video.getAttribute('src')).toBe('/film.mp4');
     video.removeAttribute('src');
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('768px'), addEventListener: vi.fn() }));
+    window.eval(script);
+    intersect([{ isIntersecting: true }]);
+    expect(video.getAttribute('src')).toBe('/film-leve.mp4');
+    video.removeAttribute('src');
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: vi.fn() }));
     vi.stubGlobal('navigator', { connection: { effectiveType: '3g' } });
     window.eval(script);
     intersect([{ isIntersecting: true }]);

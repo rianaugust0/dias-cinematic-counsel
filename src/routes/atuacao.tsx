@@ -7,7 +7,7 @@ export const Route = createFileRoute("/atuacao")({
     siteHead({
       title: "Áreas de atuação | Dias Advocacia",
       description:
-        "Conheça a atuação do escritório em Direito Empresarial, Trabalhista e Criminal.",
+        "Conheça a atuação do escritório em Direito Criminal, Trabalhista e Empresarial.",
       path: "/atuacao",
     }),
   component: () => <SitePage page="atuacao" />,

@@ -16,13 +16,13 @@ describe("Site structure", () => {
     expect(siteHtml("sobre")).toContain('id="trajetoria"');
   });
 
-  it("offers contact only by WhatsApp or phone: no intake sheet and no form on any page", () => {
+  it("offers contact only by WhatsApp: no intake sheet, phone call button, or form on any page", () => {
     for (const page of PAGES) {
       const html = siteHtml(page);
       expect(html).not.toContain("ficha-de-atendimento");
       expect(html).not.toMatch(/<form\b/);
       expect(html).toContain("wa.me/5562999068812");
-      expect(html).toContain("tel:+5562999068812");
+      expect(html).not.toContain("tel:+5562999068812");
     }
   });
 });

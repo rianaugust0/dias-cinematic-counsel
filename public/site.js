@@ -63,9 +63,9 @@ ex.apSize=apSize;ex.apMode=apMode;
 /* ===== os dias contam: folhinha ===== */
 if($("#dcTrack")){
 const DC=[
- {k:'EMPRESARIAL',y:5,lb:'Empresarial',sh:'5 anos'},
+ {k:'CRIMINAL',n:10,u:'c',lb:'Criminal',sh:'10 dias'},
  {k:'TRABALHISTA',y:2,lb:'Trabalho',sh:'2 anos'},
- {k:'CRIMINAL',n:10,u:'c',lb:'Criminal',sh:'10 dias'}];
+ {k:'EMPRESARIAL',y:5,lb:'Empresarial',sh:'5 anos'}];
 const MES=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
 const SEM=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const T0=new Date();T0.setHours(12,0,0,0);
@@ -115,19 +115,19 @@ ex.dcSize=dcSize;ex.dcTarget=dcTarget;
 if($("#pasta")){
 /* documento: [nome, por que ajuda, 1 = só se tiver] */
 const PT=[
- {a:'Empresarial',s:[
-  ['Quero assessoria jurídica mensal',[['Contrato social e alterações','Atividade, sócios e como a empresa foi constituída.'],['CNPJ e alvarás','Mostram a situação regular da empresa.'],['Contratos que a empresa usa','Com clientes, fornecedores e colaboradores.'],['Principais preocupações','Os temas a tratar: cobranças, equipe, contratos.'],['Processos em andamento','Se houver, para acompanhar junto.',1]]],
-  ['Preciso de um contrato',[['Dados das partes','Nome, CNPJ ou CPF e endereço de cada lado.'],['O que foi combinado','Valores, prazos, entregas e forma de pagamento.'],['Modelo ou contrato antigo','Ajuda a aproveitar o que já funciona.',1],['Conversas e propostas','Registram o que foi acertado fora do papel.',1]]],
-  ['A empresa tem ação em andamento',[['Citação ou intimação','Mostra o processo e o prazo para responder.'],['Número do processo','Para acessar os autos completos.'],['Contrato social','Comprova quem representa a empresa.'],['Contratos e documentos do caso','Relacionados ao objeto da ação.'],['Conversas e e-mails','Registram o que foi dito ou combinado.',1]]]]},
+ {a:'Criminal',s:[
+  ['Eu ou um familiar foi preso',[['Documento com foto do preso','Para identificação.'],['Comprovante de residência','Costuma ser solicitado em pedidos relacionados à liberdade.'],['Comprovante de trabalho','Carteira, contracheque ou declaração do empregador.'],['Auto de prisão ou boletim','O que a polícia registrou sobre o fato.',1],['Contatos de testemunhas','Quem viu o que aconteceu ou conhece a pessoa.',1]]],
+  ['Recebi intimação ou citação',[['A intimação ou o mandado','Mostra o processo, o prazo e o que foi pedido.'],['Documento com foto','Para identificação e procuração.'],['Boletim de ocorrência','Se houver, ajuda a entender a acusação.',1],['Mensagens, fotos e provas','Registros relacionados aos fatos.',1],['Nomes de testemunhas','Pessoas que presenciaram os fatos.',1]]],
+  ['Quero recorrer de uma condenação',[['A sentença','O que o juiz decidiu e por quê.'],['Número do processo','Para acessar os autos completos.'],['Documento com foto','Para identificação e procuração.'],['Provas do processo','O que já foi apresentado pela defesa.',1]]]]},
  {a:'Trabalhista',s:[
   ['Sou empresa e preciso de orientação',[['Contrato social','Atividade, sócios e porte da empresa.'],['Contratos de trabalho','Dos colaboradores registrados e prestadores.'],['Folha e registros de ponto','Base para conferir jornada e pagamentos.'],['Regulamentos internos','Regras de RH já adotadas.',1]]],
   ['Minha empresa foi processada',[['Notificação ou citação','Mostra o processo e o prazo para a defesa.'],['Contrato de trabalho e rescisão','O que foi combinado e o que foi pago.'],['Recibos e folha de pagamento','Provam salários, adicionais e descontos.'],['Registros de ponto','Respondem pedidos de horas extras.',1],['Advertências e atestados','Histórico do colaborador.',1]]],
   ['Fui demitido(a)',[['Carteira de trabalho','Pode ser a digital, pelo aplicativo do governo.'],['Termo de rescisão (TRCT)','Mostra o que foi pago na saída.'],['Contracheques','Salário, adicionais e descontos mês a mês.'],['Extrato do FGTS','Mostra se os depósitos foram feitos.'],['Registros de ponto','Para conferir horas extras.',1]]],
   ['Horas extras não pagas',[['Contracheques','Mostram o que foi pago como hora extra.'],['Registros de ponto','Cartões, aplicativo ou relatórios.',1],['Mensagens com horários','Conversas que mostram o horário real.',1],['Nomes de colegas','Testemunhas da sua jornada.',1]]]]},
- {a:'Criminal',s:[
-  ['Eu ou um familiar foi preso',[['Documento com foto do preso','Para identificação.'],['Comprovante de residência','Costuma ser solicitado em pedidos relacionados à liberdade.'],['Comprovante de trabalho','Carteira, contracheque ou declaração do empregador.'],['Auto de prisão ou boletim','O que a polícia registrou sobre o fato.',1],['Contatos de testemunhas','Quem viu o que aconteceu ou conhece a pessoa.',1]]],
-  ['Recebi intimação ou citação',[['A intimação ou o mandado','Mostra o processo, o prazo e o que foi pedido.'],['Documento com foto','Para identificação e procuração.'],['Boletim de ocorrência','Se houver, ajuda a entender a acusação.',1],['Mensagens, fotos e provas','Registros relacionados aos fatos.',1],['Nomes de testemunhas','Pessoas que presenciaram os fatos.',1]]],
-  ['Quero recorrer de uma condenação',[['A sentença','O que o juiz decidiu e por quê.'],['Número do processo','Para acessar os autos completos.'],['Documento com foto','Para identificação e procuração.'],['Provas do processo','O que já foi apresentado pela defesa.',1]]]]}];
+ {a:'Empresarial',s:[
+  ['Quero assessoria jurídica mensal',[['Contrato social e alterações','Atividade, sócios e como a empresa foi constituída.'],['CNPJ e alvarás','Mostram a situação regular da empresa.'],['Contratos que a empresa usa','Com clientes, fornecedores e colaboradores.'],['Principais preocupações','Os temas a tratar: cobranças, equipe, contratos.'],['Processos em andamento','Se houver, para acompanhar junto.',1]]],
+  ['Preciso de um contrato',[['Dados das partes','Nome, CNPJ ou CPF e endereço de cada lado.'],['O que foi combinado','Valores, prazos, entregas e forma de pagamento.'],['Modelo ou contrato antigo','Ajuda a aproveitar o que já funciona.',1],['Conversas e propostas','Registram o que foi acertado fora do papel.',1]]],
+  ['A empresa tem ação em andamento',[['Citação ou intimação','Mostra o processo e o prazo para responder.'],['Número do processo','Para acessar os autos completos.'],['Contrato social','Comprova quem representa a empresa.'],['Contratos e documentos do caso','Relacionados ao objeto da ação.'],['Conversas e e-mails','Registram o que foi dito ou combinado.',1]]]]}];
 const ptSec=$('#pasta'),ptTabs=$('#ptTabs'),ptSits=$('#ptSits'),pfDocs=$('#pfDocs'),pf=$('#pf'),ptW=$('#ptW'),ptStage=$('#ptStage');
 let ptA=-1,ptS=-1,ptGot=new Set(),ptUser=false,ptTour=null,ptSeen=false;
 ptTabs.innerHTML=PT.map((x,i)=>`<button type="button" class="pt-tab" role="tab" data-i="${i}"><small>0${i+1}</small><span>${x.a}</span><em>${x.s.length} SITUAÇÕES</em></button>`).join('');
@@ -181,9 +181,9 @@ ex.manif=manif;
 /* ===== formulário ===== */
 if($("#optArea")){
 const FA=[
- ['Empresarial',['Quero assessoria jurídica mensal para a empresa','Preciso de uma assessoria jurídica isolada','Contratos com clientes, fornecedores ou colaboradores','Quero prevenir problemas jurídicos na empresa','A empresa tem ação judicial em andamento','Outro assunto empresarial']],
- ['Trabalhista',['Sou empresa e preciso de orientação trabalhista','Minha empresa foi processada por ex-colaborador','Fui demitido(a) e tenho dúvidas sobre as verbas','Horas extras ou verbas não pagas','Acidente ou doença do trabalho','Outro assunto trabalhista']],
  ['Criminal',['Eu ou um familiar foi preso','Recebi intimação para depor','Recebi citação em processo criminal','Quero recorrer de uma condenação','Outro assunto criminal']],
+ ['Trabalhista',['Sou empresa e preciso de orientação trabalhista','Minha empresa foi processada por ex-colaborador','Fui demitido(a) e tenho dúvidas sobre as verbas','Horas extras ou verbas não pagas','Acidente ou doença do trabalho','Outro assunto trabalhista']],
+ ['Empresarial',['Quero assessoria jurídica mensal para a empresa','Preciso de uma assessoria jurídica isolada','Contratos com clientes, fornecedores ou colaboradores','Quero prevenir problemas jurídicos na empresa','A empresa tem ação judicial em andamento','Outro assunto empresarial']],
  ['Outro assunto',['Ainda não sei qual é o assunto','Gostaria de orientação inicial','Outro assunto']]];
 const MODS=['Presencial, com hora marcada','Online (WhatsApp / vídeo)'];
 const STS=['Ainda não existe processo','Já existe processo em andamento','Recebi notificação, citação ou intimação','Tenho prazo ou audiência marcada','Não sei dizer'];

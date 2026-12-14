@@ -45,10 +45,12 @@ export function CookieConsent({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     if (!open) {
+      root.classList.remove("consent-open");
       root.style.removeProperty("--consent-h");
       return;
     }
     if (modal) {
+      root.classList.remove("consent-open");
       root.style.removeProperty("--consent-h");
       const previous = document.body.style.overflow;
       document.body.style.overflow = "hidden";
@@ -57,10 +59,14 @@ export function CookieConsent({ children }: { children: ReactNode }) {
         document.body.style.overflow = previous;
       };
     }
-    // The bar must not cover the end of the page or the phone contact bar.
+    // Hide the fixed mobile contact bar while the cookie bar is visible so bars never stack.
+    root.classList.add("consent-open");
     const height = panel.current?.offsetHeight ?? 0;
     root.style.setProperty("--consent-h", `${height}px`);
-    return () => root.style.removeProperty("--consent-h");
+    return () => {
+      root.classList.remove("consent-open");
+      root.style.removeProperty("--consent-h");
+    };
   }, [open, modal, settings]);
 
   const finish = (analytics: boolean, advertising: boolean) => {
@@ -108,7 +114,7 @@ export function CookieConsent({ children }: { children: ReactNode }) {
                 ? "w-full max-w-xl border border-border p-6 sm:p-8"
                 : settings
                   ? "border-t border-border p-5 sm:px-8"
-                  : "border-t border-border px-4 py-3 sm:px-8 lg:flex lg:items-center lg:gap-8")
+                  : "border-t border-border px-3.5 py-2.5 sm:px-8 sm:py-3 lg:flex lg:items-center lg:gap-8")
             }
           >
             <h2 id="consent-title" className={settings ? "font-serif text-2xl font-light" : "sr-only"}>
@@ -165,11 +171,11 @@ export function CookieConsent({ children }: { children: ReactNode }) {
                     Preferências de cookies
                   </button>
                 </p>
-                <div className="mt-2.5 grid grid-cols-2 gap-2 lg:mt-0 lg:flex lg:shrink-0">
-                  <button type="button" className={button} onClick={() => finish(false, false)}>
+                <div className="mt-2 grid grid-cols-2 gap-2 lg:mt-0 lg:flex lg:shrink-0">
+                  <button type="button" className="min-h-10 border border-foreground px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:min-h-11 sm:px-4 sm:py-2 sm:text-sm" onClick={() => finish(false, false)}>
                     Recusar tudo
                   </button>
-                  <button type="button" className={button} onClick={() => finish(true, true)}>
+                  <button type="button" className="min-h-10 border border-foreground bg-foreground px-3 py-1.5 text-xs font-medium text-background transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:min-h-11 sm:px-4 sm:py-2 sm:text-sm" onClick={() => finish(true, true)}>
                     Aceitar tudo
                   </button>
                 </div>

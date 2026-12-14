@@ -7,17 +7,48 @@
   const status = document.getElementById('filmStatus');
   const caption = document.getElementById('filmCaption');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const smallScreen = matchMedia('(max-width: 768px)');
   const net = navigator.connection || {};
   const saver = !!net.saveData;
   const slow = /(^|-)[23]g$/.test(net.effectiveType || '');
   const film = video.closest('.hero-film');
+  const unmute = document.getElementById('filmUnmute');
   let userPaused = false;
+  let userMuted = false;
   let visible = true;
   let captionTimer;
-  const source = () => ((saver || slow) && video.dataset.srcSmall) || video.dataset.src;
+  let unlockArmed = false;
+  const source = () => ((saver || slow || smallScreen.matches) && video.dataset.srcSmall) || video.dataset.src;
+  const armAudioUnlock = () => {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    const unlock = e => {
+      if (e && e.target && e.target.closest && e.target.closest('#filmSound, #filmPlay')) return;
+      ['pointerdown', 'keydown', 'click'].forEach(ev => window.removeEventListener(ev, unlock, true));
+      unlockArmed = false;
+      if (userMuted || userPaused || !visible || motion.matches) return;
+      video.muted = false;
+      if (video.paused) video.play().catch(() => { video.muted = true; });
+      showCaption();
+      sync();
+    };
+    ['pointerdown', 'keydown', 'click'].forEach(ev => window.addEventListener(ev, unlock, { capture: true, passive: true }));
+  };
   const start = async () => {
     if (!video.getAttribute('src')) video.src = source();
-    try { await video.play(); status.textContent = ''; }
+    if (!userMuted) {
+      video.muted = false;
+      try {
+        await video.play();
+        status.textContent = '';
+        sync();
+        return;
+      } catch {
+        video.muted = true;
+        armAudioUnlock();
+      }
+    }
+    try { await video.play(); status.textContent = ''; sync(); }
     catch { status.textContent = 'Toque em reproduzir para assistir.'; }
   };
   const auto = () => !motion.matches && !saver && !userPaused && !document.hidden;
@@ -25,7 +56,10 @@
     const playing = !video.paused;
     play.setAttribute('aria-label', playing ? 'Pausar vídeo' : 'Reproduzir vídeo');
     play.setAttribute('aria-pressed', String(playing));
-    if (film) film.classList.toggle('is-playing', playing);
+    if (film) {
+      film.classList.toggle('is-playing', playing);
+      film.classList.toggle('has-sound', !video.muted);
+    }
     play.querySelector('span').textContent = playing ? 'Pausar' : 'Reproduzir';
     document.getElementById('filmPlayIcon').setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7z');
     sound.setAttribute('aria-label', video.muted ? 'Ativar som' : 'Desativar som');
@@ -89,7 +123,16 @@
   play.addEventListener('click', () => { userPaused = !video.paused; if (video.paused) start(); else video.pause(); });
   sound.addEventListener('click', () => {
     video.muted = !video.muted;
+    userMuted = video.muted;
     if (!video.muted) { showCaption(); if (video.paused) { userPaused = false; start(); } }
+    sync();
+  });
+  if (unmute) unmute.addEventListener('click', e => {
+    e.stopPropagation();
+    userMuted = false;
+    video.muted = false;
+    showCaption();
+    if (video.paused) { userPaused = false; start(); }
     sync();
   });
   const observer = new IntersectionObserver(entries => {

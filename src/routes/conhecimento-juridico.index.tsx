@@ -8,7 +8,7 @@ export const Route = createFileRoute("/conhecimento-juridico/")({
     siteHead({
       title: "Conhecimento jurídico | Dias Advocacia",
       description:
-        "Artigos e informações jurídicas de caráter informativo em Direito Empresarial, Trabalhista e Criminal.",
+        "Artigos e informações jurídicas de caráter informativo em Direito Criminal, Trabalhista e Empresarial.",
       path: "/conhecimento-juridico",
       noindex: ARTICLES.length === 0,
     }),
