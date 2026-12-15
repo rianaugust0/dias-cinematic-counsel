@@ -17,6 +17,7 @@ import advogadoHome from "./parts/advogado-home.html?raw";
 import trajetoria from "./parts/trajetoria.html?raw";
 import metodo from "./parts/metodo.html?raw";
 import pratica from "./parts/pratica.html?raw";
+import filme from "./parts/filme.html?raw";
 import onde from "./parts/onde.html?raw";
 import ctxEmpresarial from "./parts/ctx-empresarial.html?raw";
 import ctxTrabalhista from "./parts/ctx-trabalhista.html?raw";
@@ -57,7 +58,7 @@ export type SitePageName =
 
 const MAIN: Record<SitePageName, string[]> = {
   // Ad visitors arrive with a problem: situations by area first, then how it works, who the lawyer is and contact.
-  home: [inicio, areasHome, como, advogadoHome, pratica, onde, duvidas, contato].map((part) => part.replace(/ nx" data-n="\d+"/g, '"')),
+  home: [inicio, areasHome, como, advogadoHome, pratica, filme, onde, duvidas, contato].map((part) => part.replace(/ nx" data-n="\d+"/g, '"')),
   // The full story (timeline, way of working, commitment) lives only on the lawyer's page.
   sobre: [barSobre, sobre, trajetoria, metodo, manifesto, contato],
   atuacao: [barAtuacao, atuacao, contato],

@@ -2519,5 +2519,48 @@ body { font-size:17px; }
 .onde-card-v { margin:0; font:400 1.15rem/1.35 var(--serif); color:var(--paper); }
 .onde-card-sub { margin:0 0 8px; font-size:.96rem; line-height:1.5; color:#CDBDC2; }
 .eyebrow, .mm-nav a small, .mm-aux, .hid, .hero-name span, .hero-areas small, .ft h6, .pr-note, .pr-zoom-pill, .pr-thumb-cap small, .sit-more button small, .inf-grid .inf-src, .ctx-split small, .ctx-steps li::before, .tl-tab small, .tl-d, .met-r small, .rbi .gs small, .pt-tab small, .pt-sits > small, .cd-l, .rg small, .cd-end small, .art-list small, .art-by, .cap span, .esc-by, .esc-ph figcaption, .a3-k { font-size:max(12px, .75rem); }
+/* Luxury widescreen cinema showcase (#filme) */
+.cine { position:relative; background:#0d0408; padding:clamp(76px,8.5vw,132px) 0; overflow:hidden; border-bottom:1px solid rgba(231,184,196,.12); }
+.cine-aura { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.cine-aura .ca-a, .cine-aura .ca-b { position:absolute; border-radius:50%; filter:blur(96px); will-change:transform,opacity; }
+.cine-aura .ca-a { width:52vw; height:52vw; max-width:720px; max-height:720px; left:-10%; top:-16%; background:radial-gradient(circle,rgba(148,38,74,.42) 0%,transparent 70%); animation:hlDriftA 20s ease-in-out infinite alternate; }
+.cine-aura .ca-b { width:48vw; height:48vw; max-width:660px; max-height:660px; right:-12%; bottom:-20%; background:radial-gradient(circle,rgba(218,174,142,.2) 0%,rgba(122,31,61,.24) 45%,transparent 72%); animation:hlDriftB 24s ease-in-out infinite alternate; }
+.cine-aura .ca-beam { position:absolute; inset:-30% -20%; background:linear-gradient(114deg,transparent 40%,rgba(231,184,196,.06) 49%,rgba(246,226,214,.095) 51%,transparent 60%); animation:hlSweep 15s ease-in-out infinite; }
+.cine .wrap { position:relative; z-index:2; }
+.cine-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px clamp(28px,6vw,96px); align-items:end; margin-bottom:clamp(28px,3.6vw,48px); }
+.cine-head .h2 { font-size:clamp(2.2rem,3.8vw,3.8rem); margin-top:14px; }
+.cine-head .lead { margin:0; color:#D6C7CC; }
+.cine-stage { transform:scale(.96); transition:transform 1.1s var(--ease),opacity .9s var(--ease); }
+.cine-stage.in { transform:scale(1); }
+.cine-frame { position:relative; aspect-ratio:16/9; background:#070204; overflow:hidden; border:1px solid rgba(231,184,196,.22); box-shadow:0 44px 96px -36px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.04); }
+.cine-frame video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.cine-vignette { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(13,4,8,.28) 0%,transparent 22%,transparent 72%,rgba(13,4,8,.76) 100%); }
+.cine-cta { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3; display:inline-flex; align-items:center; gap:16px; padding:14px 26px 14px 16px; border:1px solid rgba(231,184,196,.42); background:rgba(16,5,10,.68); backdrop-filter:blur(14px); color:var(--paper); cursor:pointer; box-shadow:0 24px 60px -16px rgba(0,0,0,.85); transition:opacity .4s var(--ease),transform .4s var(--ease),background .3s,border-color .3s; }
+.cine-cta:hover, .cine-cta:focus-visible { background:rgba(122,31,61,.88); border-color:var(--red-hi); transform:translate(-50%,-52%); }
+.cine-play-ring { position:relative; width:46px; height:46px; border-radius:50%; background:var(--red); display:grid; place-items:center; flex:0 0 46px; }
+.cine-play-ring::after { content:""; position:absolute; inset:-6px; border-radius:50%; border:1px solid rgba(231,184,196,.55); animation:cinePulse 2.4s ease-out infinite; }
+@keyframes cinePulse { 0% { transform:scale(.92); opacity:.85; } 100% { transform:scale(1.38); opacity:0; } }
+.cine-play-ring svg { width:18px; height:18px; fill:var(--paper); margin-left:2px; }
+.cine-cta-txt { display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; }
+.cine-cta-txt b { font:400 1.12rem/1.1 var(--serif); color:var(--paper); }
+.cine-cta-txt small { font:500 12px/1 var(--mono); letter-spacing:.14em; color:var(--red-hi); }
+.cine-stage.has-sound .cine-cta { opacity:0; pointer-events:none; transform:translate(-50%,-44%) scale(.94); }
+.cine-bar { position:absolute; left:20px; right:20px; bottom:18px; z-index:4; display:flex; align-items:center; gap:14px; padding:10px 16px 14px; background:rgba(13,4,8,.74); backdrop-filter:blur(12px); border:1px solid rgba(231,184,196,.18); color:var(--paper); }
+.cine-bar button { display:inline-flex; align-items:center; gap:8px; padding:4px 6px; border:0; background:transparent; color:var(--paper); font:500 12px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:color .25s; }
+.cine-bar button:hover, .cine-bar button:focus-visible { color:var(--red-hi); }
+.cine-time { font:400 12px/1 var(--mono); letter-spacing:.1em; color:rgba(234,220,224,.72); margin-right:auto; }
+.cine-prog { position:absolute; left:0; right:0; bottom:0; height:2.5px; background:rgba(231,184,196,.18); overflow:hidden; }
+.cine-prog i { display:block; height:100%; background:linear-gradient(90deg,var(--red),var(--red-hi)); transform-origin:left; transform:scaleX(0); transition:transform .15s linear; }
+.cine-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; margin-top:16px; font:500 12px/1.5 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:rgba(234,220,224,.52); }
+@media(max-width:860px) { .cine-head { grid-template-columns:1fr; align-items:start; } }
+@media(max-width:640px) {
+  .cine-cta { padding:10px 18px 10px 12px; gap:12px; }
+  .cine-play-ring { width:38px; height:38px; flex:0 0 38px; }
+  .cine-cta-txt b { font-size:1rem; }
+  .cine-cta-txt small { font-size:11px; }
+  .cine-bar { left:10px; right:10px; bottom:10px; gap:8px; padding:8px 10px 12px; }
+  .cine-bar button span { display:none; }
+}
+@media(prefers-reduced-motion:reduce) { .cine-aura .ca-a, .cine-aura .ca-b, .cine-aura .ca-beam, .cine-play-ring::after { animation:none !important; } .cine-stage { transform:none; } }
 @media(prefers-reduced-motion:reduce) { .hero-amb { transition:none; } .hero-fg { transform:none; } }
 }

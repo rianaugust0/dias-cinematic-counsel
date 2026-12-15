@@ -223,4 +223,101 @@
       });
     });
   }
+
+  // Widescreen institutional cinema video (#filme): muted preview on scroll, click to watch with audio, never overlaps hero sound.
+  function fmtClock(s) {
+    var m = Math.floor((s || 0) / 60), r = Math.floor((s || 0) % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function syncCine(box) {
+    var v = $('[data-cine-video]', box);
+    if (!v) return;
+    var playing = !v.paused;
+    box.classList.toggle('is-playing', playing);
+    box.classList.toggle('has-sound', !v.muted);
+    var pBtn = $('[data-cine-play]', box), pLbl = $('[data-cine-play-lbl]', box), pIco = $('[data-cine-play-ico]', box);
+    if (pBtn) pBtn.setAttribute('aria-label', playing ? 'Pausar vídeo' : 'Reproduzir vídeo');
+    if (pLbl) pLbl.textContent = playing ? 'Pausar' : 'Reproduzir';
+    if (pIco) pIco.setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7z');
+    var sBtn = $('[data-cine-sound]', box), sLbl = $('[data-cine-sound-lbl]', box), sIco = $('[data-cine-sound-ico]', box);
+    if (sBtn) sBtn.setAttribute('aria-label', v.muted ? 'Ativar som' : 'Desativar som');
+    if (sLbl) sLbl.textContent = v.muted ? 'Ativar som' : 'Desativar som';
+    if (sIco) sIco.setAttribute('d', v.muted ? 'm16 9 6 6m0-6-6 6' : 'M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14');
+  }
+  function muteHeroIfNeeded() {
+    var hv = document.getElementById('heroVideo');
+    if (hv && !hv.muted) hv.muted = true;
+  }
+  document.addEventListener('click', function (e) {
+    var box = e.target.closest ? e.target.closest('[data-cine-box]') : null;
+    if (!box) return;
+    var v = $('[data-cine-video]', box);
+    if (!v) return;
+    if (e.target.closest('[data-cine-unmute]')) {
+      muteHeroIfNeeded();
+      v.muted = false;
+      v.currentTime = 0;
+      box.dataset.userPaused = '';
+      v.play().catch(function () {});
+      syncCine(box);
+      return;
+    }
+    if (e.target.closest('[data-cine-play]')) {
+      if (v.paused) { box.dataset.userPaused = ''; v.play().catch(function () {}); }
+      else { box.dataset.userPaused = '1'; v.pause(); }
+      syncCine(box);
+      return;
+    }
+    if (e.target.closest('[data-cine-sound]')) {
+      v.muted = !v.muted;
+      if (!v.muted) { muteHeroIfNeeded(); if (v.paused) { box.dataset.userPaused = ''; v.play().catch(function () {}); } }
+      syncCine(box);
+      return;
+    }
+    if (e.target.closest('[data-cine-full]')) {
+      var go = v.requestFullscreen || v.webkitEnterFullscreen;
+      if (go) go.call(v);
+      return;
+    }
+    if (e.target === v) {
+      if (v.muted) {
+        muteHeroIfNeeded();
+        v.muted = false;
+        if (v.paused) v.play().catch(function () {});
+      } else if (v.paused) {
+        box.dataset.userPaused = '';
+        v.play().catch(function () {});
+      } else {
+        box.dataset.userPaused = '1';
+        v.pause();
+      }
+      syncCine(box);
+    }
+  });
+  var cineBox = $('[data-cine-box]');
+  if (cineBox) {
+    var cv = $('[data-cine-video]', cineBox);
+    if (cv) {
+      cv.addEventListener('playing', function () { syncCine(cineBox); });
+      cv.addEventListener('pause', function () { syncCine(cineBox); });
+      cv.addEventListener('volumechange', function () { syncCine(cineBox); });
+      cv.addEventListener('timeupdate', function () {
+        if (!cv.duration) return;
+        var p = $('[data-cine-prog]', cineBox);
+        if (p) p.style.transform = 'scaleX(' + (cv.currentTime / cv.duration).toFixed(4) + ')';
+        var t = $('[data-cine-time]', cineBox);
+        if (t) t.textContent = fmtClock(cv.currentTime) + ' / ' + fmtClock(cv.duration);
+      });
+      if (window.IntersectionObserver && !calm) {
+        new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            if (!cineBox.dataset.userPaused) cv.play().catch(function () {});
+          } else {
+            cv.pause();
+          }
+        }, { threshold: 0.35 }).observe(cineBox);
+      }
+      syncCine(cineBox);
+    }
+  }
 })();
