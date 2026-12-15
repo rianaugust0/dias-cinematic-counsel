@@ -47,9 +47,9 @@ export function SitePage({ page, html }: { page: SitePageName | "artigos"; html?
       img.loading = "eager";
     });
     const video = root.querySelector<HTMLVideoElement>("#heroVideo");
-    if (video && !video.getAttribute("src") && video.dataset.src) {
+    if (video && !video.getAttribute("src") && video.dataset["src"]) {
       video.muted = true;
-      video.src = video.dataset.src;
+      video.src = video.dataset["src"];
       video.classList.add("ready");
       void video.play().catch(() => {});
     }
