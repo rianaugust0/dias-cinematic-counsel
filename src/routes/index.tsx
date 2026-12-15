@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
     siteHead({
       title: "Dias Advocacia | Vinícius dos Santos Dias, advogado em Goiânia",
       description:
-        "Por trás de cada processo, uma história. Advocacia desde 2014 em Direito Criminal, Trabalhista e Empresarial. Atendimento presencial em Goiânia/GO e on-line.",
+        "Sua situação exige atenção. Suas decisões, orientação jurídica. Advocacia desde 2014 em Direito Criminal, Trabalhista e Empresarial. Atendimento presencial em Goiânia/GO e on-line.",
       path: "/",
       scripts: ["/hero-video.js"],
       jsonLd: [OFFICE_JSON_LD, faqJsonLd(HOME_FAQ)],
